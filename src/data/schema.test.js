@@ -76,10 +76,10 @@ describe('webSiteSchema', () => {
   });
 });
 
-describe('pricing data (rate card, July 2026)', () => {
+describe('pricing data (Customer Price List, 24 November 2026)', () => {
   it('maps each plan to its current rate-card MRP', () => {
     const byPlan = Object.fromEntries(pricing.plans.map((p) => [p.plan, p.annualPrice]));
-    expect(byPlan).toEqual({ Momentum: 4500, Assurance: 6480, Copilot: 9000 });
+    expect(byPlan).toEqual({ Growth: 3500, Pro: 6480 });
   });
 
   it('keeps the retired plan names off the public site', () => {
@@ -88,14 +88,16 @@ describe('pricing data (rate card, July 2026)', () => {
     expect(names).not.toContain('Voucher Model');
     expect(names).not.toContain('Collections Model');
     expect(names).not.toContain('Full Access');
-    // Clarity retired from sale 2026-10-04 (plan 2026-10-04-002): existing
-    // renewals keep it in the partner config, the public site never offers it.
     expect(names).not.toContain('Clarity');
+    expect(names).not.toContain('Momentum');
+    expect(names).not.toContain('Assurance');
+    expect(names).not.toContain('Copilot');
+    expect(names).not.toContain('Enterprise');
   });
 
   it('carries no superseded prices', () => {
     const prices = pricing.plans.map((p) => p.annualPrice);
-    for (const superseded of [2500, 2700, 2900, 6000, 7200, 7500, 8499]) {
+    for (const superseded of [2500, 2700, 2900, 4500, 6000, 7200, 7500, 8499, 9000]) {
       expect(prices).not.toContain(superseded);
     }
   });
@@ -106,46 +108,33 @@ describe('pricing data (rate card, July 2026)', () => {
     }
   });
 
-  it('lists every add-on without a price — partners quote them (ruled 2026-10-04)', () => {
-    expect(pricing.addons.length).toBeGreaterThan(0);
-    expect(pricing.addons.every((a) => !('price' in a))).toBe(true);
-    expect(JSON.stringify(pricing.addons)).not.toMatch(/₹|\\u20B9/);
-    expect(pricing.addonsCta).toBe('Ask your partner for pricing');
-    const collection = pricing.addons.find((a) => a.label === 'Payment Collection');
+  it('lists every priced add-on from the Customer Price List', () => {
+    expect(pricing.addons.length).toBe(4);
+    expect(pricing.addons.map((a) => [a.label, a.annualPrice])).toEqual([
+      ['Own WhatsApp number', 2500],
+      ['Email dispatch + reminders', 2500],
+      ['UPI payment collection', 3000],
+      ['Extra user', 3000],
+    ]);
+    const collection = pricing.addons.find((a) => a.label === 'UPI payment collection');
     expect(collection).toBeDefined();
     expect(collection.note).toBeTruthy();
   });
 
-  it('bundles the former add-on modules into the top plan rather than selling them separately', () => {
-    const addonLabels = pricing.addons.map((a) => a.label);
-    expect(addonLabels).not.toContain('Import from PDF');
-    expect(addonLabels).not.toContain('Auto Invoice Dispatch');
-    expect(addonLabels).not.toContain('Reports +');
-    expect(addonLabels).not.toContain('Salesman module');
-
-    // Copilot carries them; Enterprise inherits them as the column above it.
-    // Auto Invoice Dispatch moved down to Assurance on the partner price list
-    // of 2026-10-25 (site aligned 2026-11-01).
-    const topTier = pricing.plans.findIndex((p) => p.plan === 'Copilot');
-    const assurance = pricing.plans.findIndex((p) => p.plan === 'Assurance');
+  it('maps core workflows to Growth and advanced workflows to Pro', () => {
+    const proIndex = pricing.plans.findIndex((p) => p.plan === 'Pro');
+    const growthIndex = pricing.plans.findIndex((p) => p.plan === 'Growth');
     const allRows = pricing.matrix.flatMap((g) => g.rows);
-    for (const capability of [/Import from PDF/, /Dispatch Load/, /Team Sales/]) {
+    for (const capability of [/Web login/, /Auto invoice dispatch/, /Dispatch Load/, /Team Sales/, /Live tracking/, /Tally drafts/]) {
       const row = allRows.find((r) => capability.test(r.label));
       expect(row, `no matrix row for ${capability}`).toBeDefined();
-      expect(row.from).toBe(topTier);
+      expect(row.from).toBe(proIndex);
     }
-    // MIS and role-based access are open on every plan (plan 2026-11-01-002 R6).
-    for (const capability of [/Reports \+/, /Role-based access/]) {
+    for (const capability of [/Reports\+/, /Role-based access/, /E-Invoice/, /Import supplier bills/, /Bank statement import/]) {
       const row = allRows.find((r) => capability.test(r.label));
       expect(row, `no matrix row for ${capability}`).toBeDefined();
-      expect(row.from).toBe(0);
+      expect(row.from).toBe(growthIndex);
     }
-    const dispatch = allRows.find((r) => /Auto Invoice Dispatch/.test(r.label));
-    expect(dispatch).toBeDefined();
-    expect(dispatch.from).toBe(assurance);
-    const webView = allRows.find((r) => /Web view/.test(r.label));
-    expect(webView, 'the web view row from the price list').toBeDefined();
-    expect(webView.from).toBe(assurance);
   });
 });
 
@@ -254,46 +243,26 @@ describe('pricing matrix', () => {
 });
 
 describe('planPricing', () => {
-  const plan = pricing.plans.find((p) => p.plan === 'Copilot');
+  const plan = pricing.plans.find((p) => p.plan === 'Pro');
 
-  it('quotes the list rate on the 1-year term with nothing saved', () => {
+  it('quotes the annual list rate with nothing extra', () => {
     const quote = planPricing(plan, '1y');
-    expect(quote.perYear).toBe(9000);
-    expect(quote.total).toBe(9000);
+    expect(quote.perYear).toBe(6480);
+    expect(quote.total).toBe(6480);
     expect(quote.saving).toBe(0);
     expect(quote.savingLabel).toBeNull();
-    expect(quote.price).toBe('₹9,000');
-    // The headline price already is the total on a 1-year term, so no
-    // second "billed" line is offered for the card to render.
+    expect(quote.price).toBe('₹6,480');
     expect(quote.totalLabel).toBeNull();
   });
 
-  it('takes exactly 25% off the 3-year term and quotes it per year', () => {
-    const quote = planPricing(plan, '3y');
-    expect(quote.perYear).toBe(6750);
-    expect(quote.total).toBe(20250);
-    expect(quote.saving).toBe(9000 * 3 - 20250);
-    expect(quote.price).toBe('₹6,750');
-    expect(quote.listPrice).toBe('₹9,000');
-    expect(quote.totalLabel).toBe('₹20,250 billed once for 3 years');
-    expect(quote.savingLabel).toBe('You keep ₹6,750');
-  });
-
-  it('discounts every plan by the same 25% on the 3-year term', () => {
-    for (const p of pricing.plans) {
-      const quote = planPricing(p, '3y');
-      expect(quote.total).toBeCloseTo(p.annualPrice * 3 * 0.75, 5);
-    }
-  });
-
   it('falls back to the 1-year term when handed an unknown term id', () => {
-    expect(planPricing(plan, 'nonsense').perYear).toBe(9000);
+    expect(planPricing(plan, 'nonsense').perYear).toBe(6480);
   });
 
-  it('defaults the site to the discounted 3-year term', () => {
-    expect(pricing.defaultTerm).toBe('3y');
-    expect(pricing.terms.map((t) => t.id)).toEqual(['1y', '3y']);
-    expect(pricing.terms.find((t) => t.id === '3y').discount).toBe(0.25);
+  it('defaults the site to annual 1-year billing with no multi-year term', () => {
+    expect(pricing.defaultTerm).toBe('1y');
+    expect(pricing.terms.map((t) => t.id)).toEqual(['1y']);
+    expect(pricing.terms[0].discount).toBe(0);
   });
 });
 
@@ -346,9 +315,11 @@ describe('softwareApplicationSchema', () => {
     );
     expect(offers['View Only']).toBeUndefined();
     expect(offers['Clarity']).toBeUndefined();
-    expect(offers['Momentum']).toMatchObject({ price: '4500', priceCurrency: 'INR' });
-    expect(offers['Assurance']).toMatchObject({ price: '6480', priceCurrency: 'INR' });
-    expect(offers['Copilot']).toMatchObject({ price: '9000', priceCurrency: 'INR' });
+    expect(offers['Momentum']).toBeUndefined();
+    expect(offers['Assurance']).toBeUndefined();
+    expect(offers['Copilot']).toBeUndefined();
+    expect(offers['Growth']).toMatchObject({ price: '3500', priceCurrency: 'INR' });
+    expect(offers['Pro']).toMatchObject({ price: '6480', priceCurrency: 'INR' });
     expect(offers['Enterprise']).toBeUndefined();
   });
 

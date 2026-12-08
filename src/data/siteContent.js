@@ -578,14 +578,12 @@ export function formatInr(amount) {
   return `\u20B9${Math.round(amount).toLocaleString('en-IN')}`;
 }
 
-// Billing terms. The 3-year term is the same rate card with 25% off, quoted
-// per year so the two columns compare like for like.
+// Billing term: annual billing per business + GST.
 export const PRICING_TERMS = [
   { id: '1y', label: '1 year', years: 1, discount: 0 },
-  { id: '3y', label: '3 years', years: 3, discount: 0.25, badge: 'Save 25%' },
 ];
 
-export const DEFAULT_PRICING_TERM = '3y';
+export const DEFAULT_PRICING_TERM = '1y';
 
 /**
  * Resolve one plan against one billing term.
@@ -616,113 +614,95 @@ export function planPricing(plan, termId = DEFAULT_PRICING_TERM) {
 export const pricing = {
   terms: PRICING_TERMS,
   defaultTerm: DEFAULT_PRICING_TERM,
-  // Clarity (₹2,900) was retired from sale 2026-10-04 (plan 2026-10-04-002).
-  // Existing subscribers renew it through the partner config; the public site
-  // never offers it again.
+  // Customer Price List (24 November 2026): two plans — Growth ₹3,500 and Pro ₹6,480.
   plans: [
     {
-      plan: 'Momentum',
-      annualPrice: 4500,
-      price: '\u20B94,500',
+      plan: 'Growth',
+      annualPrice: 3500,
+      price: '\u20B93,500',
       period: '/year + GST',
-      description: 'Bill from the godown or the passenger seat.',
+      meta: 'Start here · 1 user',
+      quota: '300 e-invoices + e-way bills · 50 bill imports a year',
+      description: 'Live Tally, vouchers, e-invoice, e-way bill and unlimited bank import from your phone.',
     },
     {
-      plan: 'Assurance',
+      plan: 'Pro',
       annualPrice: 6480,
       price: '\u20B96,480',
       period: '/year + GST',
-      description: 'Paperwork done before the truck leaves the gate.',
-    },
-    {
-      plan: 'Copilot',
-      annualPrice: 9000,
-      price: '\u20B99,000',
-      period: '/year + GST',
-      description: 'The evening data-entry shift, handled.',
+      meta: 'Everything in Growth, plus · 1 user, phone + web',
+      quota: '600 e-invoices + e-way bills · 300 bill imports a year',
+      description: 'Web login, Auto invoice dispatch, Dispatch Load, Team Sales, live tracking and Tally drafts.',
       badge: 'Most Popular',
       highlighted: true,
     },
   ],
+  freeBanner:
+    'Bank statement import is unlimited on every plan. Sharing ledgers, invoices and reminders on WhatsApp and email by hand is free too. Automatic WhatsApp reminders and invoices need the customer’s own WhatsApp number, a \u20B92,500 add-on below.',
   // The capability matrix is the single source of truth for what each plan
   // carries. `from` is the index of the first plan in `plans` that includes
-  // the row, which is what makes the ladder literal: a tick fills every
-  // column from `from` rightward, so inheritance is visible instead of being
-  // spelled out as "Everything in X, plus:" on every card.
-  // Group titles name what the distributor stops doing, not a feature family.
+  // the row (`0` = Growth & Pro, `1` = Pro only).
   matrix: [
     {
-      group: 'See the books',
+      group: 'Included in Growth (and Pro)',
       rows: [
         { label: 'Live receivables and payables from Tally', from: 0 },
-        { label: 'Automatic WhatsApp payment reminders, from Takkada\'s number or your own (paid add-on)', from: 0 },
-        { label: 'Share ledgers and invoices on WhatsApp and email by hand', from: 0 },
-        { label: '20+ business reports', from: 0 },
-        { label: 'MIS reports (Reports +)', from: 0 },
-        { label: 'Role-based access for your team', from: 0 },
+        { label: 'Share ledgers and invoices by hand, free (WhatsApp and email)', from: 0 },
+        { label: '20+ business reports, plus MIS reports (Reports+)', from: 0 },
+        { label: 'Vouchers, challans, sales orders from phone', from: 0 },
+        { label: 'E-Invoice and E-Way Bill from the phone (300/yr in Growth, 600/yr in Pro)', from: 0 },
+        { label: 'Import supplier bills from PDF (50/yr in Growth, 300/yr in Pro)', from: 0 },
+        { label: 'Bank statement import, unlimited', from: 0 },
+        { label: 'Role-based access, own invoice template', from: 0 },
         { label: 'Works when the Tally laptop is off', from: 0 },
       ],
     },
     {
-      group: 'Raise entries from anywhere',
+      group: 'Added in Pro',
       rows: [
-        { label: 'Vouchers from the phone', from: 0 },
-        { label: 'Edit vouchers from the phone', from: 0 },
-        { label: 'Delivery challans and sales orders', from: 0 },
-        { label: 'Your own invoice PDF template', from: 0 },
-        { label: 'Web view: use Takkada in a computer browser', from: 1 },
-      ],
-    },
-    {
-      group: 'Clear the paperwork',
-      rows: [
-        { label: 'E-Invoice with IRN and QR from your phone', from: 1 },
-        { label: 'E-Way Bill in one tap, no portal login', from: 1 },
-        { label: 'Both write back into Tally', from: 1 },
-        { label: 'Auto Invoice Dispatch: every Tally invoice goes to the customer on WhatsApp, from Takkada\'s number or your own (paid add-on)', from: 1 },
-      ],
-    },
-    {
-      group: 'Hand over the typing',
-      rows: [
-        { label: 'Import from PDF for supplier bills', from: 2 },
-        { label: 'Bank statement import with auto-matching', from: 2 },
-        { label: 'Dispatch Load: build a van load, print the loading sheet, bill it', from: 2 },
-        { label: 'Team Sales: field visit check-in and check-out', from: 2 },
+        { label: 'Web login: use Takkada in a computer browser', from: 1 },
+        { label: 'Auto invoice dispatch: Tally invoices go out on WhatsApp by themselves (needs Own WhatsApp number)', from: 1 },
+        { label: 'Dispatch Load: build a van load from orders, print the loading sheet, bill it', from: 1 },
+        { label: 'Team Sales and field visit check-in / check-out', from: 1 },
+        { label: 'Live tracking: salesmen on a map. Android only.', from: 1 },
+        { label: 'Tally drafts: check entries, then post to Tally', from: 1 },
       ],
     },
   ],
-  // Add-ons never show a price on the site: partners quote them (ruled
-  // 2026-10-04, plan 2026-10-04-002). Each item is a label and one line of
-  // what it does, and NO `price` key. checkRateCardDrift fails the build if a
-  // priced add-on comes back without a snapshot entry, and the rendered-page
-  // scan fails on any rupee figure the plans cannot justify.
+  extraUser: {
+    price: '\u20B93,000',
+    annualPrice: 3000,
+    headline: 'for each added user, per year.',
+    note: 'Every plan comes with 1 user. Each extra login for staff, salesmen or drivers is \u20B93,000 a year + GST.',
+  },
+  // Priced add-ons from the Customer Price List (24 November 2026), bought separately on either plan.
   addons: [
-    { label: 'FMCG billing', note: 'A fast billing counter, with retail margin and discount set per item.' },
-    { label: 'Auto parts billing', note: 'Selling prices worked out from what the last container cost, plus your markup.' },
-    { label: 'Schemes', note: 'Buy X get Y free, quantity slabs and invoice-value discounts, applied as you bill.' },
-    { label: 'Ladder discount', note: 'Named discounts in steps, with one aggregate on your invoice and in Tally.' },
-    { label: 'Recovery dashboard', note: 'Log every follow-up and promise to pay, and see which promises were missed.' },
-    { label: 'Customer order link', note: 'Customers order from a link to your item list, and you approve each one into Tally.' },
-    { label: 'Personal party links', note: 'A link of its own for each party, so every order arrives already matched to them.' },
-    { label: 'AI calling', note: 'AI voice calls to overdue parties, with the promise logged back. Billed per connected minute.' },
-    { label: 'Your own WhatsApp number', note: 'You can send reminders from your own number.' },
-    { label: 'Payment Collection', note: 'UPI links on every invoice at zero MDR, matched back into Tally.' },
-    { label: 'Barcode labels', note: 'Stickers with the box quantity built in, scanned into bills by phone camera or barcode gun.' },
-    { label: 'Proof of Delivery', note: 'Driver login with a geo-tagged photo at each drop, and cash or UPI approved by the office. Needs Dispatch Load (Copilot).' },
-    { label: 'Voucher names', note: 'Name your voucher types, each with a separate number series, in the app and in Tally.' },
-    { label: 'Manufacturing', note: 'Bill of materials, production runs and job work, posted to Tally.' },
-    { label: 'Stock Control', note: 'What to reorder, from which supplier and by when, from your own sales and purchase orders.' },
-    { label: 'Desktop entry', note: 'Keyboard-first billing on a computer: invoices, orders, receipts and journals, posted to Tally.' },
-    { label: 'Live tracking', note: 'Salesman location from Start day to End day on Android, with battery and km on a team map.' },
-    { label: 'Email invoices', note: 'Invoice PDFs, payment reminders and statements by email, alongside WhatsApp.' },
-    { label: 'Tally drafts', note: 'Optional vouchers keyed in Tally, checked on the phone and posted to the books with one tap.' },
-    { label: 'Staff and payroll', note: 'Attendance, leave, salary with overtime and fines, payslips in English and Hindi, advances, and the salary entry for Tally.' },
-    { label: 'Physical stock count', note: 'Blind stock counts by group and godown, reviewed by you, with the stock journal made for Tally.' },
-    { label: 'Custom Fields', note: 'Chassis no, IMEI, colour or any detail kept for every unit from purchase to sale, with no unit sold twice in Takkada.' },
-    { label: 'Extra user', note: 'Every plan comes with one user. Add a login for each extra person.' },
+    {
+      label: 'Own WhatsApp number',
+      price: '\u20B92,500',
+      annualPrice: 2500,
+      note: 'Automatic WhatsApp reminders and invoices from the customer’s own number. Meta charges at actuals, directly.',
+    },
+    {
+      label: 'Email dispatch + reminders',
+      price: '\u20B92,500',
+      annualPrice: 2500,
+      note: 'Invoices and payment reminders also go out by email, automatically.',
+    },
+    {
+      label: 'UPI payment collection',
+      price: '\u20B93,000',
+      annualPrice: 3000,
+      note: 'UPI links on every invoice at zero MDR, matched back into Tally.',
+    },
+    {
+      label: 'Extra user',
+      price: '\u20B93,000',
+      annualPrice: 3000,
+      note: 'Every plan comes with 1 user. Each extra login for staff, salesmen or drivers is \u20B93,000 a year + GST.',
+    },
   ],
-  addonsCta: 'Ask your partner for pricing',
+  addonsCta: 'Bought separately on either plan · Prices per year + GST',
 };
 
 /**

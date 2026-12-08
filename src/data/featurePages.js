@@ -241,8 +241,8 @@ const FIRST_BATCH = [
         'Checked on 8 August 2026 against the two Tally mobile apps distributors most often weigh against Takkada. We re-check this every fortnight, because their products move.',
     },
     planPointer: {
-      plan: 'Copilot',
-      note: 'Role-based access comes with every plan. Team Sales and field visit check-in are part of the Copilot plan.',
+      plan: 'Pro',
+      note: 'Role-based access comes with every plan. Team Sales and field visit check-in are part of the Pro plan.',
     },
     faqs: [
       {
@@ -402,9 +402,9 @@ const FIRST_BATCH = [
         'Checked on 8 August 2026 against the two Tally mobile apps distributors most often weigh against Takkada. We re-check this every fortnight, because their products move.',
     },
     planPointer: {
-      plan: 'Momentum',
+      plan: 'Growth',
       note:
-        'Payment collection is an add-on that works on every plan, including the entry one. You do not have to move up a tier to start collecting.',
+        'UPI payment collection is an add-on that works on every plan, including Growth. You do not have to move up a tier to start collecting.',
     },
     faqs: [
       {
@@ -552,9 +552,9 @@ const FIRST_BATCH = [
         'Checked on 8 August 2026 against the two Tally mobile apps distributors most often weigh against Takkada. We re-check this every fortnight, because their products move.',
     },
     planPointer: {
-      plan: 'Momentum',
+      plan: 'Growth',
       note:
-        'Reminders are set up from the entry plan and go out automatically on WhatsApp from Takkada\'s number. Sending them from your own WhatsApp number is a paid add-on, on any plan.',
+        'Sharing ledgers, invoices and reminders by hand is free on every plan. Automatic WhatsApp reminders and invoices need the Own WhatsApp number add-on on either plan.',
     },
     faqs: [
       {
@@ -706,9 +706,9 @@ const FIRST_BATCH = [
         'Checked on 8 August 2026 against the two Tally mobile apps distributors most often weigh against Takkada. We re-check this every fortnight, because their products move.',
     },
     planPointer: {
-      plan: 'Assurance',
+      plan: 'Growth',
       note:
-        'E-invoice with IRN and QR from the phone starts at the Assurance plan, together with e-way bills.',
+        'E-invoice with IRN and QR from the phone starts on the Growth plan (300/year in Growth, 600/year in Pro), together with e-way bills.',
     },
     faqs: [
       {
@@ -861,9 +861,9 @@ const FIRST_BATCH = [
         'Checked on 8 August 2026 against the two Tally mobile apps distributors most often weigh against Takkada. We re-check this every fortnight, because their products move.',
     },
     planPointer: {
-      plan: 'Assurance',
+      plan: 'Growth',
       note:
-        'E-way bills from the phone start at the Assurance plan, together with e-invoicing.',
+        'E-way bills from the phone start on the Growth plan (300/year in Growth, 600/year in Pro), together with e-invoicing.',
     },
     faqs: [
       {
@@ -1099,9 +1099,9 @@ const FIRST_BATCH = [
         'Checked on 8 August 2026 against the two Tally mobile apps distributors most often weigh against Takkada. We re-check this every fortnight, because their products move.',
     },
     planPointer: {
-      plan: 'Momentum',
+      plan: 'Growth',
       note:
-        'Reports are in every plan, starting with the entry one, and unlimited companies come with it.',
+        'Reports are in every plan, starting with Growth, and unlimited companies come with it.',
     },
     faqs: [
       {
@@ -1329,9 +1329,9 @@ const FIRST_BATCH = [
         'Checked on 8 August 2026 against the two Tally mobile apps distributors most often weigh against Takkada. We re-check this every fortnight, because their products move.',
     },
     planPointer: {
-      plan: 'Copilot',
+      plan: 'Growth',
       note:
-        'Import from PDF is part of the Copilot plan, along with bank statement import. It is no longer sold as a separate add-on.',
+        'Import from PDF starts on the Growth plan (50 bill imports a year in Growth, 300 in Pro), along with unlimited bank statement import.',
     },
     faqs: [
       {
@@ -1483,9 +1483,9 @@ const FIRST_BATCH = [
         'Checked on 8 August 2026 against the two Tally mobile apps distributors most often weigh against Takkada. We re-check this every fortnight, because their products move.',
     },
     planPointer: {
-      plan: 'Momentum',
+      plan: 'Growth',
       note:
-        'Reading the books and raising vouchers from the phone both start at the entry plan, and collection is an add-on that works on every plan.',
+        'Reading the books and raising vouchers from the phone both start on Growth, and UPI payment collection is an add-on on either plan.',
     },
     faqs: [
       {

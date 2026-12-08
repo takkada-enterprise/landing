@@ -135,7 +135,7 @@ export const BARCODE = [
         'Comparison describes Tally Prime without a barcode add-on. A TDL or partner customisation may add some of this to your Tally.',
     },
     planPointer: {
-      plan: 'Momentum',
+      plan: 'Growth',
       note:
         'Barcode labels is an add-on on every plan, starting here. Ask your partner for the add-on price.',
     },

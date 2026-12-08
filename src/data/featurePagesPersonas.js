@@ -143,9 +143,9 @@ export const PERSONAS = [
         'Compared against the general category of Tally mobile apps on 8 August 2026. Individual products differ, so check the one you are weighing us against.',
     },
     planPointer: {
-      plan: 'Copilot',
+      plan: 'Pro',
       note:
-        'The salesman module, order booking and collection sit together here. Payment collection is an add-on available on every plan if the field team comes later.',
+        'Team Sales, field visit check-in and Dispatch Load sit together on Pro. UPI payment collection is an add-on available on either plan.',
     },
     faqs: [
       {
@@ -297,9 +297,9 @@ export const PERSONAS = [
         'Compared against the general category of Tally mobile apps on 8 August 2026. Individual products differ, so check the one you are weighing us against.',
     },
     planPointer: {
-      plan: 'Assurance',
+      plan: 'Growth',
       note:
-        'E-invoice and e-way bill from the phone come in at this plan. Payment collection is an add-on that works on any of them.',
+        'E-invoice and e-way bill from the phone come in starting on Growth. UPI payment collection is an add-on that works on either plan.',
     },
     faqs: [
       {
@@ -453,9 +453,9 @@ export const PERSONAS = [
         'Compared against the general category of Tally mobile apps on 8 August 2026. Individual products differ, so check the one you are weighing us against.',
     },
     planPointer: {
-      plan: 'Momentum',
+      plan: 'Growth',
       note:
-        'Voucher creation, challans and credit notes from mobile start here. Payment collection is an add-on available on every plan.',
+        'Voucher creation, challans and credit notes from mobile start here. UPI payment collection is an add-on available on either plan.',
     },
     faqs: [
       {

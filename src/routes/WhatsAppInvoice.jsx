@@ -3,7 +3,7 @@ import ICPTemplate from '../components/ICPTemplate';
 import { appLinks, formatInr, pricing } from '../data/siteContent';
 
 // Derived, never typed: a hand-typed copy drifts from the rate card (drift episode #2).
-const momentum = pricing.plans.find((p) => p.plan === 'Momentum');
+const growth = pricing.plans.find((p) => p.plan === 'Growth');
 
 const data = {
   overline: 'FIELD SALES INVOICING',
@@ -53,7 +53,7 @@ const data = {
     },
     {
       q: 'What voucher types can the salesman raise from the phone?',
-      a: 'Tax invoices, delivery challans, and sales orders. E-invoice IRN and e-way bill generation are also available from the phone from the Assurance plan up.',
+      a: 'Tax invoices, delivery challans, and sales orders. E-invoice IRN and e-way bill generation are also available from the phone on every plan, starting with Growth.',
     },
     {
       q: 'Does this need the office Tally laptop to be open?',
@@ -65,7 +65,7 @@ const data = {
     },
     {
       q: 'What plan do I need for field sales invoicing?',
-      a: `Mobile invoicing is available on the Momentum plan (${formatInr(momentum.annualPrice)}/year) and above. E-invoice and e-way bill are included from the Assurance plan up.`,
+      a: `Mobile invoicing, e-invoice and e-way bill are included starting on the Growth plan (${formatInr(growth.annualPrice)}/year). Auto invoice dispatch is included on the Pro plan.`,
     },
   ],
   breadcrumb: [

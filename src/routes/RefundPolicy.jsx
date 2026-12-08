@@ -8,7 +8,7 @@ function RefundPolicy() {
     <CompanyPageLayout>
       <Seo
         title="Refund Policy. Takkada subscription refunds"
-        description="Takkada refund rules across the four subscription plans. 7-day money-back guarantee, eligibility, and how to request a refund."
+        description="Takkada refund rules across our subscription plans. 7-day money-back guarantee, eligibility, and how to request a refund."
         path="/refund-policy"
         schemas={[
           breadcrumbSchema([
@@ -33,11 +33,7 @@ function RefundPolicy() {
             </div>
           ))}
         </div>
-        <p>
-          A <span className="tabular-nums">3-year</span> subscription is billed once at{' '}
-          <span className="tabular-nums">25%</span> off the yearly rate. Refunds on a 3-year
-          subscription are calculated against the amount actually paid.
-        </p>
+        <p>All subscription prices are billed annually per business, with GST extra.</p>
 
         <h2>7-Day Money-Back Guarantee</h2>
         <h3>Full Refund Eligibility</h3>

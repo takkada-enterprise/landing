@@ -28,7 +28,7 @@
 // keeps the app's spelling.
 
 const PLAN_POINTER = {
-  plan: 'Momentum',
+  plan: 'Growth',
   note: 'Custom Fields is an add-on, priced by your partner. Ask them for the add-on price, or message us and we will switch it on for your company.',
 };
 
@@ -247,7 +247,7 @@ export const CUSTOM_FIELDS_PAGES = [
       },
       {
         q: 'Can I use it on a computer?',
-        a: 'Yes. Set up fields, buy, sell and see the reports on the phone, or in a computer browser with Web view, which comes with the Assurance plan. With the Desktop entry add-on, Custom fields and Units by detail sit in the Stock menu of the computer layout.',
+        a: 'Yes. Set up fields, buy, sell and see the reports on the phone, or in a computer browser with Web login, which comes with the Pro plan. With the Desktop entry add-on, Custom fields and Units by detail sit in the Stock menu of the computer layout.',
       },
       {
         q: 'How much does the Custom Fields add-on cost?',

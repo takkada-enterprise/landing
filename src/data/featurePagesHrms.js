@@ -27,7 +27,7 @@ const CA_SENTENCE =
   'The PF, ESI, professional tax, labour welfare fund and income-tax rates in the app are worked out from the rates it holds and are not yet checked by a CA; have your CA check the figures before you pay or upload them.';
 
 const PLAN_POINTER = {
-  plan: 'Momentum',
+  plan: 'Growth',
   note: 'Staff and Payroll is an add-on, priced by your partner. Ask them for the add-on price, or message us and we will switch it on for your company.',
 };
 

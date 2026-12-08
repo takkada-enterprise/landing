@@ -2,32 +2,13 @@
 
 > Takkada is Tally on mobile: a mobile app, with a web version, for Indian distributors, wholesalers and manufacturers who run their books on Tally. It covers billing with e-invoice and e-way bill, 20+ reports, stock, orders, salesman visits, dispatch, WhatsApp invoices and reminders, and UPI payment collection, with every entry posting back into Tally. Tally stays the system of record; Takkada syncs with the distributor's own Tally installation through a Windows connector. Built by Pay Saathi Innovation LLP, Guwahati, India.
 
-Pricing (annual list price per business, GST extra): Momentum ₹4,500 · Assurance ₹6,480 · Copilot ₹9,000. A 3-year term is 25% off, billed once.
+Pricing (annual list price per business, GST extra): Growth ₹3,500 · Pro ₹6,480.
 
-Add-ons (Ask your partner for pricing):
-- FMCG billing: A fast billing counter, with retail margin and discount set per item.
-- Auto parts billing: Selling prices worked out from what the last container cost, plus your markup.
-- Schemes: Buy X get Y free, quantity slabs and invoice-value discounts, applied as you bill.
-- Ladder discount: Named discounts in steps, with one aggregate on your invoice and in Tally.
-- Recovery dashboard: Log every follow-up and promise to pay, and see which promises were missed.
-- Customer order link: Customers order from a link to your item list, and you approve each one into Tally.
-- Personal party links: A link of its own for each party, so every order arrives already matched to them.
-- AI calling: AI voice calls to overdue parties, with the promise logged back. Billed per connected minute.
-- Your own WhatsApp number: You can send reminders from your own number.
-- Payment Collection: UPI links on every invoice at zero MDR, matched back into Tally.
-- Barcode labels: Stickers with the box quantity built in, scanned into bills by phone camera or barcode gun.
-- Proof of Delivery: Driver login with a geo-tagged photo at each drop, and cash or UPI approved by the office. Needs Dispatch Load (Copilot).
-- Voucher names: Name your voucher types, each with a separate number series, in the app and in Tally.
-- Manufacturing: Bill of materials, production runs and job work, posted to Tally.
-- Stock Control: What to reorder, from which supplier and by when, from your own sales and purchase orders.
-- Desktop entry: Keyboard-first billing on a computer: invoices, orders, receipts and journals, posted to Tally.
-- Live tracking: Salesman location from Start day to End day on Android, with battery and km on a team map.
-- Email invoices: Invoice PDFs, payment reminders and statements by email, alongside WhatsApp.
-- Tally drafts: Optional vouchers keyed in Tally, checked on the phone and posted to the books with one tap.
-- Staff and payroll: Attendance, leave, salary with overtime and fines, payslips in English and Hindi, advances, and the salary entry for Tally.
-- Physical stock count: Blind stock counts by group and godown, reviewed by you, with the stock journal made for Tally.
-- Custom Fields: Chassis no, IMEI, colour or any detail kept for every unit from purchase to sale, with no unit sold twice in Takkada.
-- Extra user: Every plan comes with one user. Add a login for each extra person.
+Add-ons (Bought separately on either plan · Prices per year + GST):
+- Own WhatsApp number (₹2,500/year): Automatic WhatsApp reminders and invoices from the customer’s own number. Meta charges at actuals, directly.
+- Email dispatch + reminders (₹2,500/year): Invoices and payment reminders also go out by email, automatically.
+- UPI payment collection (₹3,000/year): UPI links on every invoice at zero MDR, matched back into Tally.
+- Extra user (₹3,000/year): Every plan comes with 1 user. Each extra login for staff, salesmen or drivers is ₹3,000 a year + GST.
 
 ## Key pages
 
@@ -1449,7 +1430,7 @@ Serial number tracking for Tally means knowing every unit you buy and sell by it
 - **Q: Can I add custom fields to stock items in Tally Prime itself?**
   A: Tally Prime's own invoice customisation adds fields to the company or the invoice as a whole, and fields on each stock item or unit need a TDL written for your Tally. The Custom Fields add-on keeps the fields in Takkada instead, per stock group, with the Unit no as the Tally batch, so nothing is installed in Tally.
 - **Q: Can I use it on a computer?**
-  A: Yes. Set up fields, buy, sell and see the reports on the phone, or in a computer browser with Web view, which comes with the Assurance plan. With the Desktop entry add-on, Custom fields and Units by detail sit in the Stock menu of the computer layout.
+  A: Yes. Set up fields, buy, sell and see the reports on the phone, or in a computer browser with Web login, which comes with the Pro plan. With the Desktop entry add-on, Custom fields and Units by detail sit in the Stock menu of the computer layout.
 - **Q: How much does the Custom Fields add-on cost?**
   A: It is an add-on on top of a Takkada plan, priced by your partner, and it is switched on for each company separately. Ask your partner for the price, or message us on WhatsApp and we will switch it on for your company.
 

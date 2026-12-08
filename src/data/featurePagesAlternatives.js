@@ -168,9 +168,9 @@ export const ALTERNATIVES = [
         'Biz Analyst details compiled on 8 August 2026 from their website, help manual, store listings and pricing FAQ. Their published material does not yet reflect e-invoice and e-way bill generation, which they do have, so check their current pages before you decide on this table alone.',
     },
     planPointer: {
-      plan: 'Copilot',
+      plan: 'Pro',
       note:
-        'Collection, compliance and the salesman module sit together on one plan. If you only need the receivables view, the entry plan covers that. Automatic reminders go out from Takkada\'s number, or from your own WhatsApp number with a paid add-on.',
+        'Web login, Dispatch Load and Team Sales sit together on Pro, while Growth already covers vouchers, e-invoice and PDF import. Own WhatsApp number, email dispatch and UPI collection are add-ons on either plan.',
     },
     faqs: [
       {
@@ -344,9 +344,9 @@ export const ALTERNATIVES = [
         'Livekeeping details compiled on 8 August 2026 from their App Store version history, their pricing sheet and their marketplace listings. Their release notes are published frequently, so check the current version before you decide on this table alone.',
     },
     planPointer: {
-      plan: 'Assurance',
+      plan: 'Growth',
       note:
-        'E-invoice and e-way bill from the phone are part of the plan here rather than a separate compliance tier. Payment collection is an add-on available on every plan.',
+        'E-invoice, e-way bill and unlimited bank statement import are included starting on Growth. UPI payment collection is an add-on available on either plan.',
     },
     faqs: [
       {

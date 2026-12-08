@@ -111,7 +111,7 @@ export const SCHEMES_DISCOUNT = [
         'Comparison describes a desktop-only Tally setup without a mobile companion. Your own workflow may differ.',
     },
     planPointer: {
-      plan: 'Momentum',
+      plan: 'Growth',
       note:
         'Schemes is an add-on to any plan with invoice creation from the phone, which starts here. The add-on is priced on the demo call.',
     },
@@ -229,7 +229,7 @@ export const SCHEMES_DISCOUNT = [
         'Comparison describes a desktop-only Tally setup without a mobile companion. Your own workflow may differ.',
     },
     planPointer: {
-      plan: 'Momentum',
+      plan: 'Growth',
       note:
         'The FMCG module is an add-on to any plan with invoice creation from the phone, which starts here. The add-on is priced on the demo call.',
     },
@@ -343,7 +343,7 @@ export const SCHEMES_DISCOUNT = [
         'Comparison describes a desktop-only Tally setup without a mobile companion. Your own workflow may differ.',
     },
     planPointer: {
-      plan: 'Momentum',
+      plan: 'Growth',
       note:
         'AutoParts billing is an add-on to any plan with invoice creation from the phone, which starts here. The add-on is priced on the demo call.',
     },
@@ -457,7 +457,7 @@ export const SCHEMES_DISCOUNT = [
         'Comparison describes a desktop-only Tally setup without a mobile companion. Your own workflow may differ.',
     },
     planPointer: {
-      plan: 'Momentum',
+      plan: 'Growth',
       note:
         'Ladder discount is an add-on to any plan with invoice creation from the phone, which starts here. The add-on is priced on the demo call.',
     },
