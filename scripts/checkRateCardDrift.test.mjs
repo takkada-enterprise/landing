@@ -23,9 +23,9 @@ describe('checkRateCardDrift — data layer (AE2/AE3)', () => {
 
   it('fails when a snapshot price is altered (AE2)', () => {
     const drifted = clone(snapshot);
-    drifted.plans.full_access.annualInr = 8499;
+    drifted.plans.pro.annualInr = 8499;
     const problems = inspectData(pricing, drifted);
-    expect(problems.some((p) => p.includes('Copilot'))).toBe(true);
+    expect(problems.some((p) => p.includes('Pro'))).toBe(true);
   });
 
   it('fails when the site gains a priced pill the snapshot lacks (AE3 — absence is failure)', () => {
@@ -37,14 +37,14 @@ describe('checkRateCardDrift — data layer (AE2/AE3)', () => {
 
   it('fails when the site drops an offer the snapshot still carries', () => {
     const sitePricing = clone(pricing);
-    sitePricing.plans = sitePricing.plans.filter((p) => p.plan !== 'Copilot');
+    sitePricing.plans = sitePricing.plans.filter((p) => p.plan !== 'Pro');
     const problems = inspectData(sitePricing, snapshot);
-    expect(problems.some((p) => p.includes('Copilot'))).toBe(true);
+    expect(problems.some((p) => p.includes('Pro'))).toBe(true);
   });
 
-  it('accepts the unpriced add-on list — partners quote add-ons, the site never does', () => {
-    expect(Object.keys(snapshot.addons)).toEqual([]);
-    expect(pricing.addons.length).toBeGreaterThan(0);
+  it('accepts the priced add-ons pinned in the Customer Price List snapshot', () => {
+    expect(Object.keys(snapshot.addons)).toHaveLength(4);
+    expect(pricing.addons.length).toBe(4);
     expect(inspectData(pricing, snapshot)).toEqual([]);
   });
 
@@ -74,42 +74,46 @@ describe('checkRateCardDrift — rendered-HTML layer', () => {
     expect(extractFigures('<p>₹2 lakh collected and ₹8,500 charged</p>')).toEqual([8500]);
   });
 
-  it('rounds derived figures the way formatInr rounds (non-multiple-of-4 plan)', () => {
-    const drifted = clone(snapshot);
-    drifted.plans.voucher.annualInr = 2990; // 2990 × 0.75 = 2242.5 → ₹2,243
-    const allowed = allowedFigures(drifted);
-    expect(allowed.has(2990)).toBe(true);
-    expect(allowed.has(2243)).toBe(true);
-    expect(allowed.has(6728)).toBe(true); // 2990 × 2.25 = 6727.5 → ₹6,728
+  it('rounds derived figures the way formatInr rounds when a multi-year term is tested', () => {
+    const withDiscount = {
+      termDiscount: 0.25,
+      termYears: 3,
+      plans: { growth: { publicName: 'Growth', annualInr: 2990 } },
+      addons: {},
+      exemptions: {},
+    };
+    const derivedAllowed = allowedFigures(withDiscount);
+    expect(derivedAllowed.has(2990)).toBe(true);
+    expect(derivedAllowed.has(2243)).toBe(true); // 2990 × 0.75 = 2242.5 → ₹2,243
+    expect(derivedAllowed.has(6728)).toBe(true); // 2990 × 2.25 = 6727.5 → ₹6,728
   });
 
   it('catches the duplicated plan.price literal drifting from annualPrice', () => {
     const sitePricing = clone(pricing);
-    sitePricing.plans[0].price = '₹9,000'; // Momentum quoting Copilot's rate
+    sitePricing.plans[0].price = '₹6,480'; // Growth quoting Pro's rate
     const problems = inspectData(sitePricing, snapshot);
     expect(problems.some((p) => p.includes('price string'))).toBe(true);
   });
 
-  it('accepts every figure the snapshot derives (annual, per-year, billed-once)', () => {
-    const html =
-      '<p>₹9,000 ₹6,750 ₹20,250 ₹4,500 ₹3,375 ₹10,125 ₹6,480 ₹4,860 ₹14,580</p>';
-    expect(inspectPage(html, allowed)).toEqual({ total: 9, unknown: [] });
+  it('accepts every figure the snapshot derives (annual plans and priced add-ons)', () => {
+    const html = '<p>₹3,500 ₹6,480 ₹2,500 ₹3,000</p>';
+    expect(inspectPage(html, allowed)).toEqual({ total: 4, unknown: [] });
   });
 
-  it('fails a page that prints an add-on price — add-ons carry no figure on the site', () => {
-    expect(inspectPage('<p>Schemes ₹3,000 / year</p>', allowed).unknown).toEqual([3000]);
+  it('fails a page that prints an unapproved add-on price', () => {
+    expect(inspectPage('<p>Schemes ₹4,999 / year</p>', allowed).unknown).toEqual([4999]);
   });
 
   it('fails the retired Clarity price if it ever comes back', () => {
     expect(inspectPage('<p>₹2,900</p>', allowed).unknown).toEqual([2900]);
   });
 
-  it('does not allow the never-rendered 3-year list total (₹27,000) — the allow-list stays as narrow as the page', () => {
+  it('does not allow a retired annual total (₹27,000)', () => {
     expect(inspectPage('<p>₹27,000</p>', allowed).unknown).toEqual([27000]);
   });
 
   it('catches a hand-typed price in a component (the June failure mode)', () => {
-    const { unknown } = inspectPage('<h2>₹4,500 to ₹9,999 per year</h2>', allowed);
+    const { unknown } = inspectPage('<h2>₹3,500 to ₹9,999 per year</h2>', allowed);
     expect(unknown).toEqual([9999]);
   });
 
@@ -136,7 +140,7 @@ describe('checkRateCardDrift — data-not-a-price illustrations', () => {
     '<span>₹1,86,420.16</span></div></div>';
 
   it('ignores a figure inside a marked element, nested tags and all', () => {
-    expect(inspectPage(`<main>${SLIP}<p>₹9,000</p></main>`, allowed)).toEqual({
+    expect(inspectPage(`<main>${SLIP}<p>₹6,480</p></main>`, allowed)).toEqual({
       total: 1,
       unknown: [],
     });
@@ -150,7 +154,7 @@ describe('checkRateCardDrift — data-not-a-price illustrations', () => {
   // happens to sit beside one, which is the only way this exemption could hide
   // the drift the guard exists to catch.
   it('keeps checking a real price that sits next to a marked block', () => {
-    const html = `<section>${SLIP}<p>Copilot is ₹9,999 a year</p></section>`;
+    const html = `<section>${SLIP}<p>Pro is ₹9,999 a year</p></section>`;
     expect(inspectPage(html, allowed).unknown).toEqual([9999]);
   });
 

@@ -226,7 +226,7 @@ export const REPORTS_PAGES = [
       disclaimer: `Sales by Item takes customer returns (credit notes) off and shows them in a Returns column; Purchases by Item does the same with debit notes. ${ACCESS}`,
     },
     planPointer: {
-      plan: 'Momentum',
+      plan: 'Growth',
       note: 'Sales by Item and Purchases by Item are on every plan, starting with the entry one.',
     },
     faqs: [
@@ -374,7 +374,7 @@ export const REPORTS_PAGES = [
         'Rows are stock groups and their items. For sales by customer, use Sales by Item grouped by Customer, which shows customer returns (credit notes) in a Returns column. Free goods stay in the quantity.',
     },
     planPointer: {
-      plan: 'Momentum',
+      plan: 'Growth',
       note: 'Sales Comparison is on every plan, with the same access as Sales by Item.',
     },
     faqs: [
@@ -522,7 +522,7 @@ export const REPORTS_PAGES = [
         "Cost is the item's cost for that financial year as your Tally values it. Margin % on the invoice is on selling price. Sales by Item shows customer returns (credit notes) in a Returns column.",
     },
     planPointer: {
-      plan: 'Momentum',
+      plan: 'Growth',
       note: 'Cost and margin on the invoice are on every plan; the owner turns them on in settings.',
     },
     faqs: [
@@ -677,7 +677,7 @@ export const REPORTS_PAGES = [
         'Cards are worked out when you open the tab; they are not alerts. Cost is the purchase price as Takkada reads it from your Tally. The cards read sales before returns; the Sales by Item list shows customer returns (credit notes) in a Returns column.',
     },
     planPointer: {
-      plan: 'Momentum',
+      plan: 'Growth',
       note: 'Insights are included for every Takkada company, inside Sales by Item and Purchases by Item.',
     },
     faqs: [

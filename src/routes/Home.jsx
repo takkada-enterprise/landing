@@ -90,7 +90,6 @@ const HOME_SEO = {
 
 function Home({ seo = HOME_SEO }) {
   const [faqIndex, setFaqIndex] = useState(-1);
-  const [pricingTerm, setPricingTerm] = useState(pricing.defaultTerm);
   // Which plan column the narrow-viewport table shows; it opens on the
   // highlighted plan. Desktop ignores it.
   const [activePlan, setActivePlan] = useState(
@@ -266,33 +265,21 @@ function Home({ seo = HOME_SEO }) {
             <div className="rate-head-copy">
               <span className="section-label">Pricing</span>
               <h2 className="section-title rate-title tabular-nums">
-                {planPriceRange()} per year. GST extra.
+                Two plans. {planPriceRange()} per year. GST extra.
               </h2>
               <p className="section-subtitle rate-subtitle">
-                7-day free trial on every plan. No card required.
+                Pick one, add what you need. 7-day free trial on every plan.
               </p>
-            </div>
-            {/* The 3-year saving is the one number a distributor does the maths
-                on before calling, so the switch is the section's only control. */}
-            <div className="rate-term" role="group" aria-label="Billing term">
-              {pricing.terms.map((term) => (
-                <button
-                  key={term.id}
-                  type="button"
-                  className={`rate-term-option${pricingTerm === term.id ? ' rate-term-option--active' : ''}`}
-                  aria-pressed={pricingTerm === term.id}
-                  onClick={() => setPricingTerm(term.id)}
-                >
-                  <span>{term.label}</span>
-                  {term.badge && <span className="rate-term-badge tabular-nums">{term.badge}</span>}
-                </button>
-              ))}
             </div>
           </div>
 
-          {/* Plan picker. Desktop shows all four columns at once; below 900px
-              a table cannot, so this selects the single column on show. */}
-          <div className="rate-picker" role="group" aria-label="Choose a plan to compare">
+            {/* Plan picker. Desktop shows both columns at once; below 900px
+                a table cannot, so this selects the single column on show. */}
+            <div className="rate-free-banner">
+              <span className="rate-free-tag">FREE</span>
+              <p>{pricing.freeBanner}</p>
+            </div>
+            <div className="rate-picker" role="group" aria-label="Choose a plan to compare">
             {pricing.plans.map((plan, i) => (
               <button
                 key={plan.plan}
@@ -315,7 +302,7 @@ function Home({ seo = HOME_SEO }) {
                 </span>
               </div>
               {pricing.plans.map((plan, i) => {
-                const quote = planPricing(plan, pricingTerm);
+                const quote = planPricing(plan, pricing.defaultTerm);
                 return (
                   <div
                     key={plan.plan}
@@ -324,16 +311,10 @@ function Home({ seo = HOME_SEO }) {
                     {plan.badge && <span className="rate-plan-badge">{plan.badge}</span>}
                     <span className="rate-plan-name">{plan.plan}</span>
                     <span className="rate-plan-price tabular-nums">{quote.price}</span>
-                    <span className="rate-plan-period">per year</span>
-                    <span className="rate-plan-note tabular-nums">
-                      {quote.term.discount > 0 ? (
-                        <>
-                          <s>{quote.listPrice}</s> · {formatInr(quote.total)} upfront
-                        </>
-                      ) : (
-                        'Billed yearly'
-                      )}
-                    </span>
+                    <span className="rate-plan-period">per year + GST</span>
+                    {plan.meta && <span className="rate-plan-meta">{plan.meta}</span>}
+                    {plan.quota && <span className="rate-plan-quota tabular-nums">{plan.quota}</span>}
+                    <span className="rate-plan-note">Billed yearly</span>
                   </div>
                 );
               })}
@@ -367,6 +348,36 @@ function Home({ seo = HOME_SEO }) {
                 ))}
               </div>
             ))}
+
+            <div className="rate-extra-user">
+              <span className="rate-extra-user-price tabular-nums">{pricing.extraUser.price}</span>
+              <p className="rate-extra-user-text tabular-nums">
+                <strong>{pricing.extraUser.headline}</strong> {pricing.extraUser.note}
+              </p>
+            </div>
+
+            <div className="rate-addons" aria-label="Add-ons bought separately on either plan">
+              <div className="rate-addons-title">
+                Add-ons
+                <span className="rate-addons-sub">bought separately on either plan</span>
+              </div>
+              <ul className="rate-addons-list">
+                {pricing.addons
+                  .filter((addon) => addon.label !== 'Extra user')
+                  .map((addon) => (
+                    <li className="rate-addon" key={addon.label}>
+                      <div className="rate-addon-head">
+                        <span className="rate-addon-label">{addon.label}</span>
+                        <span className="rate-addon-price tabular-nums">{addon.price}/yr</span>
+                      </div>
+                      <span className="rate-addon-note">{addon.note}</span>
+                    </li>
+                  ))}
+              </ul>
+              <div className="rate-addons-foot">
+                <p className="rate-addons-cta tabular-nums">{pricing.addonsCta}</p>
+              </div>
+            </div>
           </div>
 
           <div className="rate-custom-erp-banner">

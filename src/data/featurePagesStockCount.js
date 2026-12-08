@@ -30,7 +30,7 @@ const BATCH_SENTENCE =
   'Batch-wise items are counted but left out of the journal; adjust those in Tally by batch.';
 
 const PLAN_POINTER = {
-  plan: 'Momentum',
+  plan: 'Growth',
   note: 'Physical Stock Count is an add-on, priced by your partner. Ask them for the add-on price, or message us and we will switch it on for your company.',
 };
 

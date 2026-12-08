@@ -23,7 +23,7 @@ const committedFull = readFileSync(resolve(repoRoot, 'public/llms-full.txt'), 'u
 
 // The plan names that were pulled from the rate card. llms.txt advertised them
 // for months after the rebuild; these assertions are what stops that recurring.
-const RETIRED = ['View Only', 'Voucher Model', 'Collections Model', 'Full Access', '8,499', '2,700', 'Clarity', '2,900'];
+const RETIRED = ['View Only', 'Voucher Model', 'Collections Model', 'Full Access', '8,499', '2,700', 'Clarity', '2,900', 'Momentum', 'Assurance', 'Copilot'];
 
 describe('url', () => {
   it('gives the apex root a bare trailing slash', () => {
@@ -41,22 +41,22 @@ describe('buildPricingBlock', () => {
     for (const plan of pricing.plans) {
       expect(block).toContain(plan.plan);
     }
-    expect(block).toContain('Momentum ₹4,500');
-    expect(block).toContain('Enterprise ₹24,000');
+    expect(block).toContain('Growth ₹3,500');
+    expect(block).toContain('Pro ₹6,480');
     expect(block).not.toContain('₹2,900');
-    expect(block.slice(block.indexOf('Add-ons'))).not.toContain('₹');
-    expect(block).toContain('Ask your partner for pricing');
+    expect(block).toContain('Own WhatsApp number (₹2,500/year)');
+    expect(block).toContain('UPI payment collection (₹3,000/year)');
   });
 
-  it('states the default multi-year term and its discount', () => {
-    expect(buildPricingBlock(pricing)).toContain('3-year term is 25% off');
+  it('omits multi-year term copy when defaulting to 1-year rate card', () => {
+    expect(buildPricingBlock(pricing)).toContain('Growth ₹3,500 · Pro ₹6,480');
   });
 
   it('tracks a price change instead of pinning the old number', () => {
-    const bumped = { ...pricing, plans: [{ plan: 'Momentum', annualPrice: 4700 }], addons: [] };
+    const bumped = { ...pricing, plans: [{ plan: 'Growth', annualPrice: 3700 }], addons: [] };
     const block = buildPricingBlock(bumped);
-    expect(block).toContain('₹4,700');
-    expect(block).not.toContain('₹4,500');
+    expect(block).toContain('₹3,700');
+    expect(block).not.toContain('₹3,500');
   });
 });
 
@@ -134,15 +134,16 @@ describe('the committed public/llms.txt', () => {
     for (const plan of pricing.plans) {
       expect(committed).toContain(plan.plan);
     }
-    expect(committed).toContain('Momentum ₹4,500');
-    expect(committed).toContain('Enterprise ₹24,000');
-    expect(committed).toContain('₹6,480');
+    expect(committed).toContain('Growth ₹3,500');
+    expect(committed).toContain('Pro ₹6,480');
   });
 
-  it('lists the add-ons without a single price', () => {
+  it('lists the priced add-ons from the Customer Price List', () => {
     const addonsBlock = committed.slice(committed.indexOf('Add-ons'), committed.indexOf('\n\n', committed.indexOf('Add-ons')));
-    expect(addonsBlock).toContain('Ask your partner for pricing');
-    expect(addonsBlock).not.toMatch(/₹/);
+    expect(addonsBlock).toContain('Own WhatsApp number (₹2,500/year)');
+    expect(addonsBlock).toContain('Email dispatch + reminders (₹2,500/year)');
+    expect(addonsBlock).toContain('UPI payment collection (₹3,000/year)');
+    expect(addonsBlock).toContain('Extra user (₹3,000/year)');
   });
 
   it('uses apex URLs with no www subdomain', () => {

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 
 vi.mock('vite-react-ssg', () => ({
@@ -13,16 +13,11 @@ import {
   planPricing,
   planPriceRange,
   formatInr,
-  biggerSetups,
 } from '../../data/siteContent';
-import { WHATSAPP_MESSAGES } from '../../lib/whatsapp';
 import { PhoneModalProvider } from '../../context/PhoneModalContext';
 
 afterEach(cleanup);
 
-// DemoTryCTA calls usePhoneModal(), which throws by design outside a
-// provider -- and it throws BEFORE the `if (!demoEntryLive)` early return,
-// so this render goes red at either flag value without the wrapper.
 function renderHome() {
   const { container } = render(
     <MemoryRouter>
@@ -45,10 +40,6 @@ describe('pricing comparison table', () => {
   });
 
   it('tags every column cell with its plan index', () => {
-    // The narrow-viewport picker hides columns purely in CSS, keyed on these
-    // `rate-col--N` classes. A template literal once emitted the pre-rename
-    // `pricing-col--N` here, which silently left mobile with no visible plan
-    // and no ticks, so the index class is pinned by test.
     const container = renderHome();
     for (let i = 0; i < pricing.plans.length; i += 1) {
       const cells = container.querySelectorAll(`.rate-cell.rate-col--${i}`);
@@ -77,18 +68,30 @@ describe('pricing comparison table', () => {
     ).toBeLessThan(ROWS.length);
   });
 
-  it('opens on the discounted 3-year term', () => {
+  it('opens on the 1-year Customer Price List rates (₹3,500 and ₹6,480)', () => {
     const container = renderHome();
     const text = container.textContent;
     for (const plan of pricing.plans) {
-      expect(text).toContain(planPricing(plan, '3y').price);
+      expect(text).toContain(planPricing(plan, '1y').price);
     }
+    expect(text).toContain('₹3,500');
+    expect(text).toContain('₹6,480');
   });
 
-  it('does not render the multiple add-on strip in the pricing table', () => {
+  it('renders the priced add-ons and ₹3,000 extra user strip', () => {
     const container = renderHome();
     const addons = container.querySelector('.rate-addons');
-    expect(addons).toBeNull();
+    expect(addons).toBeTruthy();
+    expect(addons.textContent).toContain('Own WhatsApp number');
+    expect(addons.textContent).toContain('₹2,500');
+    expect(addons.textContent).toContain('Email dispatch + reminders');
+    expect(addons.textContent).toContain('UPI payment collection');
+    expect(addons.textContent).toContain('₹3,000');
+
+    const extraUser = container.querySelector('.rate-extra-user');
+    expect(extraUser).toBeTruthy();
+    expect(extraUser.textContent).toContain('₹3,000');
+    expect(extraUser.textContent).toContain('for each added user');
   });
 
   it('renders a banner below the table linking to Customised ERP', () => {
@@ -101,24 +104,18 @@ describe('pricing comparison table', () => {
     expect(link.getAttribute('href')).toBe('/customised-erp/');
   });
 
-  it('no longer offers Enterprise plan in the pricing ladder', () => {
+  it('no longer offers retired plans in the pricing ladder', () => {
     renderHome();
-    expect(pricing.plans.map((p) => p.plan)).not.toContain('Enterprise');
-  });
-
-  it('no longer offers Clarity anywhere on the page', () => {
-    renderHome();
-    expect(pricing.plans.map((p) => p.plan)).not.toContain('Clarity');
+    const names = pricing.plans.map((p) => p.plan);
+    expect(names).toEqual(['Growth', 'Pro']);
+    for (const retired of ['Enterprise', 'Clarity', 'Momentum', 'Assurance', 'Copilot']) {
+      expect(names).not.toContain(retired);
+    }
     expect(document.body.textContent).not.toContain('2,900');
   });
 
   it('no longer sells an "Extra device" price anywhere on the page', () => {
-    // Removed 2026-08-12: nothing in the product or the partner rate card
-    // sells per-device pricing — the pill was drift, not an offer.
     const container = renderHome();
-    // Case-insensitive on purpose: the FAQ once carried a lowercase
-    // "extra device" price sentence that a .toContain('Extra device')
-    // assertion sailed past.
     expect(container.textContent).not.toMatch(/extra device/i);
     expect(pricing.addons.map((a) => a.label)).not.toContain('Extra device');
   });
@@ -133,26 +130,25 @@ describe('pricing comparison table', () => {
     expect(heading.textContent).toContain(planPriceRange());
   });
 
-  it('marks exactly one plan as the highlighted column', () => {
+  it('marks Pro as the highlighted column', () => {
     const container = renderHome();
-    expect(pricing.plans).toHaveLength(3);
+    expect(pricing.plans).toHaveLength(2);
     expect(container.querySelectorAll('.rate-plan--hero')).toHaveLength(1);
-    expect(container.querySelector('.rate-plan--hero').textContent).toContain('Copilot');
-    const copilot = pricing.plans.find((p) => p.plan === 'Copilot');
-    expect(copilot).toMatchObject({ annualPrice: 9000, badge: 'Most Popular' });
-    expect(copilot.highlighted).toBe(true);
-    // Below 900px the picker opens on the highlighted plan, not the last one.
+    expect(container.querySelector('.rate-plan--hero').textContent).toContain('Pro');
+    const pro = pricing.plans.find((p) => p.plan === 'Pro');
+    expect(pro).toMatchObject({ annualPrice: 6480, badge: 'Most Popular' });
+    expect(pro.highlighted).toBe(true);
     expect(container.querySelector('.rate-table').getAttribute('data-active-plan')).toBe(
       String(pricing.plans.findIndex((p) => p.highlighted))
     );
     expect(container.querySelectorAll('.rate-cell--hero')).toHaveLength(ROWS.length);
   });
 
-  it('labels both controls for assistive tech', () => {
+  it('removes the 3-year term toggle and keeps the mobile plan picker accessible', () => {
     const container = renderHome();
-    expect(container.querySelectorAll('.rate-term-option[aria-pressed]')).toHaveLength(
-      pricing.terms.length
-    );
+    expect(container.querySelector('.rate-term')).toBeNull();
+    expect(container.querySelectorAll('.rate-term-option')).toHaveLength(0);
+    expect(container.textContent).not.toMatch(/save 25%|3 years/i);
     expect(container.querySelectorAll('.rate-picker-option[aria-pressed]')).toHaveLength(
       pricing.plans.length
     );

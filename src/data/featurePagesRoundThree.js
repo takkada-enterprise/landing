@@ -159,7 +159,7 @@ export const ROUND_THREE = [
         "Tally Prime's Reorder Status report works from the reorder level and minimum order quantity set on each item. Stock Control reads the same books and adds measured supplier lead times, a season plan and the purchase orders themselves.",
     },
     planPointer: {
-      plan: 'Momentum',
+      plan: 'Growth',
       note: 'Stock Control is an add-on, priced by your partner. Ask them for the add-on price.',
     },
     faqs: [
@@ -351,9 +351,9 @@ export const ROUND_THREE = [
         'Returns are recorded for the office and listed in a Returns report; they do not post a credit note or stock entry to Tally. Deliveries are recorded in the phone app, and nothing reaches Tally until the office approves it.',
     },
     planPointer: {
-      plan: 'Copilot',
+      plan: 'Pro',
       note:
-        'Proof of Delivery is an add-on on top of Dispatch Load, which comes with Copilot. Ask your partner for the add-on price.',
+        'Proof of Delivery is an add-on on top of Dispatch Load, which comes with Pro. Ask your partner for the add-on price.',
     },
     faqs: [
       {
@@ -529,7 +529,7 @@ export const ROUND_THREE = [
         'Takkada posts into the Manufacturing Journal voucher type your Tally already has and does not create one. Job work you do for a principal stays in the app and is not sent to Tally, and a journal or challan already in Tally is not changed from the app.',
     },
     planPointer: {
-      plan: 'Momentum',
+      plan: 'Growth',
       note:
         'Manufacturing is an add-on, priced by your partner. Its phone screens come with it; the wide computer layout is the separate Desktop Entry add-on.',
     },
@@ -692,7 +692,7 @@ export const ROUND_THREE = [
         'Tally Prime has always let you add voucher types. Voucher names creates them from the app and keeps the app and Tally on the same names and the same series. A type, once made, stays in Tally; it can be hidden from new bills, never deleted.',
     },
     planPointer: {
-      plan: 'Momentum',
+      plan: 'Growth',
       note:
         'Voucher names is an add-on, priced by your partner. Once it is enabled, the company admin switches it on in Settings.',
     },
@@ -844,10 +844,10 @@ export const ROUND_THREE = [
         },
       ],
       disclaimer:
-        'Desktop Entry runs in the browser and writes to the Tally on your office computer through its connector, so that computer stays on. Web view, which comes with Assurance, shows the phone screens in a browser; Desktop Entry brings the computer layout and opens the browser by itself.',
+        'Desktop Entry runs in the browser and writes to the Tally on your office computer through its connector, so that computer stays on. Web login, which comes with Pro, shows the phone screens in a browser; Desktop Entry brings the computer layout and opens the browser by itself.',
     },
     planPointer: {
-      plan: 'Momentum',
+      plan: 'Growth',
       note:
         'Desktop Entry is an add-on, priced by your partner. A company without it keeps the phone-style screens on every screen size.',
     },
@@ -1007,9 +1007,9 @@ export const ROUND_THREE = [
         'Tally keeps the books and was never meant to record where a salesman went. Live Tracking records on Android phones only, includes visit check-in and check-out, writes nothing to Tally, and keeps locations for 90 days.',
     },
     planPointer: {
-      plan: 'Momentum',
+      plan: 'Pro',
       note:
-        'Live Tracking is an add-on, priced by your partner. It records on Android phones only; the Team Map also opens in a computer browser with Web view.',
+        'Live Tracking is included in the Pro plan. It records on Android phones only; the Team Map also opens in a computer browser with Web login.',
     },
     faqs: [
       {
@@ -1166,9 +1166,9 @@ export const ROUND_THREE = [
         'Tally Prime can e-mail a voucher once mail is set up on the Tally machine. Takkada sends from its own mail server as your company, so nothing is set up in Tally.',
     },
     planPointer: {
-      plan: 'Assurance',
+      plan: 'Growth',
       note:
-        'Email is an add-on, priced by your partner. Invoice emails ride on Auto Invoice Dispatch, which comes with Assurance; reminder and statement emails go out with the reminders.',
+        'Manual email sharing of invoices and ledgers is free on every plan. Automated email dispatch + reminders is an add-on on either plan.',
     },
     faqs: [
       {
@@ -1330,9 +1330,9 @@ export const ROUND_THREE = [
         'Optional vouchers are a Tally Prime feature. Takkada reads them and posts them; it never creates or edits a draft, and item lines are not shown.',
     },
     planPointer: {
-      plan: 'Momentum',
+      plan: 'Pro',
       note:
-        'Tally Drafts is an add-on, priced by your partner. Posting needs your Tally machine and its sync running.',
+        'Tally Drafts is included in the Pro plan. Posting needs your Tally machine and its sync running.',
     },
     faqs: [
       {

@@ -137,10 +137,10 @@ export const AI_AGENT = [
         },
       ],
       disclaimer:
-        'Comparison describes Tally Prime without an add-on. Answers are as of your last Tally sync. Purchase bill and bank statement import need the Copilot plan, statements with a Pay Now button need Payment Collection, e-invoice and e-way bill need the Assurance plan, AI calls need AI calling, and reorder lists need Stock Control.',
+        'Comparison describes Tally Prime without an add-on. Answers are as of your last Tally sync. Purchase bill import, bank statement import, e-invoice and e-way bill start on Growth, statements with a Pay Now button need UPI payment collection, AI calls need AI calling, and reorder lists need Stock Control.',
     },
     planPointer: {
-      plan: 'Momentum',
+      plan: 'Growth',
       note:
         'The AI assistant is an add-on on every plan, starting here. Ask your partner for the add-on price.',
     },

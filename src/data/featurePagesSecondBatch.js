@@ -146,7 +146,7 @@ export const SECOND_BATCH = [
         'Checked on 8 August 2026 against the two Tally mobile apps distributors most often weigh against Takkada. We re-check this every fortnight, because their products move.',
     },
     planPointer: {
-      plan: 'Momentum',
+      plan: 'Growth',
       note: 'Reading receivables and creating vouchers on mobile are both in the entry plan. UPI collection is an add-on on every plan.',
     },
     faqs: [
@@ -305,7 +305,7 @@ export const SECOND_BATCH = [
         'Checked on 8 August 2026 against the two Tally mobile apps distributors most often weigh against Takkada. We re-check this every fortnight, because their products move.',
     },
     planPointer: {
-      plan: 'Momentum',
+      plan: 'Growth',
       note: 'Ledger and invoice share is in the entry plan. Payment collection is an add-on available on every plan.',
     },
     faqs: [
@@ -460,7 +460,7 @@ export const SECOND_BATCH = [
         'Checked on 8 August 2026 against the two Tally mobile apps distributors most often weigh against Takkada. We re-check this every fortnight, because their products move.',
     },
     planPointer: {
-      plan: 'Momentum',
+      plan: 'Growth',
       note: 'Receivables and the 20+ reports are in the entry plan. Payment collection is an add-on on every plan.',
     },
     faqs: [
@@ -615,7 +615,7 @@ export const SECOND_BATCH = [
         'Compared against the remote desktop and screen-sharing tools distributors most often use to reach Tally from outside the office, as of 8 August 2026.',
     },
     planPointer: {
-      plan: 'Momentum',
+      plan: 'Growth',
       note: 'Reading the books and creating vouchers from the phone are both in the entry plan.',
     },
     faqs: [
@@ -777,7 +777,7 @@ export const SECOND_BATCH = [
         'Checked on 8 August 2026 against the two Tally mobile apps distributors most often weigh against Takkada. We re-check this every fortnight, because their products move.',
     },
     planPointer: {
-      plan: 'Momentum',
+      plan: 'Growth',
       note: 'Automated WhatsApp reminders go out from Takkada\'s number, or from your own number with a paid add-on. Payment collection is also an add-on, available on every plan.',
     },
     faqs: [
@@ -971,8 +971,8 @@ export const SECOND_BATCH = [
         'Checked on 8 August 2026 against the two Tally mobile apps distributors most often weigh against Takkada. We re-check this every fortnight, because their products move.',
     },
     planPointer: {
-      plan: 'Copilot',
-      note: 'Bank statement import is part of the Copilot plan. It is no longer sold as a separate add-on.',
+      plan: 'Growth',
+      note: 'Bank statement import is unlimited and included on every plan, starting with Growth.',
     },
     faqs: [
       {
@@ -1123,7 +1123,7 @@ export const SECOND_BATCH = [
         'Checked on 8 August 2026 against the two Tally mobile apps distributors most often weigh against Takkada. We re-check this every fortnight, because their products move.',
     },
     planPointer: {
-      plan: 'Momentum',
+      plan: 'Growth',
       note: 'Reading stock, recording transfers and raising challans from the phone all start at the entry plan.',
     },
     faqs: [
@@ -1275,7 +1275,7 @@ export const SECOND_BATCH = [
         'Checked on 8 August 2026 against the two Tally mobile apps distributors most often weigh against Takkada. We re-check this every fortnight, because their products move.',
     },
     planPointer: {
-      plan: 'Momentum',
+      plan: 'Growth',
       note: 'Unlimited companies are included from the entry plan. Extra users are priced separately.',
     },
     faqs: [
@@ -1430,7 +1430,7 @@ export const SECOND_BATCH = [
         'Checked on 8 August 2026 against the two Tally mobile apps distributors most often weigh against Takkada. We re-check this every fortnight, because their products move.',
     },
     planPointer: {
-      plan: 'Momentum',
+      plan: 'Growth',
       note: 'Sales orders and delivery challans start at this plan, alongside voucher creation from the phone.',
     },
     faqs: [
@@ -1598,7 +1598,7 @@ export const SECOND_BATCH = [
         'Checked on 8 August 2026 against the two Tally mobile apps distributors most often weigh against Takkada. We re-check this every fortnight, because their products move.',
     },
     planPointer: {
-      plan: 'Momentum',
+      plan: 'Growth',
       note: 'Delivery challans and sales orders start at this plan, alongside voucher creation from the phone.',
     },
     faqs: [
@@ -1751,7 +1751,7 @@ export const SECOND_BATCH = [
         'Checked on 8 August 2026 against the two Tally mobile apps distributors most often weigh against Takkada. We re-check this every fortnight, because their products move.',
     },
     planPointer: {
-      plan: 'Momentum',
+      plan: 'Growth',
       note: 'Creating and editing vouchers from the phone, including credit and debit notes, starts at this plan.',
     },
     faqs: [
@@ -1908,8 +1908,8 @@ export const SECOND_BATCH = [
         'Checked on 8 August 2026 against the two Tally mobile apps distributors most often weigh against Takkada. We re-check this every fortnight, because their products move.',
     },
     planPointer: {
-      plan: 'Momentum',
-      note: 'The custom invoice PDF template starts at this plan. Auto invoice dispatch comes in with Assurance and sends from Takkada\'s number, or from your own WhatsApp number with a paid add-on.',
+      plan: 'Growth',
+      note: 'The custom invoice PDF template starts on Growth. Auto invoice dispatch comes with Pro and needs the Own WhatsApp number add-on.',
     },
     faqs: [
       {
@@ -2104,8 +2104,8 @@ export const SECOND_BATCH = [
         'Checked on 8 August 2026 against the two Tally mobile apps distributors most often weigh against Takkada. We re-check this every fortnight, because their products move.',
     },
     planPointer: {
-      plan: 'Copilot',
-      note: 'Reading an order or a supplier bill from a photo or PDF is part of the Copilot plan.',
+      plan: 'Growth',
+      note: 'Reading an order or a supplier bill from a photo or PDF starts on Growth (50 bill imports a year in Growth, 300 in Pro).',
     },
     faqs: [
       {
@@ -2306,7 +2306,7 @@ export const SECOND_BATCH = [
         'Checked on 11 August 2026 against the Tally mobile apps distributors most often weigh against Takkada. We re-check this every fortnight, because their products move.',
     },
     planPointer: {
-      plan: 'Momentum',
+      plan: 'Growth',
       // The ordering link is an add-on, and since 2026-10-04 add-ons carry no
       // price on the site: partners quote them. It still needs a plan under
       // it, because the thing it produces is a sales order, so the pointer
@@ -2467,7 +2467,7 @@ export const SECOND_BATCH = [
         'Checked on 20 September 2026 against the two Tally mobile apps distributors most often weigh against Takkada. We re-check this every fortnight, because their products move.',
     },
     planPointer: {
-      plan: 'Momentum',
+      plan: 'Growth',
       note: 'Voucher approval is a paid module you can add to any plan, starting here. Role-based access comes with every plan. Ask your partner for the module price.',
     },
     faqs: [
@@ -2622,8 +2622,8 @@ export const SECOND_BATCH = [
         'Checked on 20 September 2026 against the two Tally mobile apps distributors most often weigh against Takkada. We re-check this every fortnight, because their products move.',
     },
     planPointer: {
-      plan: 'Momentum',
-      note: 'AI calling is an add-on on any plan, starting here, and can be one of the 4 modules you pick in Enterprise. Calls are charged on connected minutes. Ask your partner for the add-on price.',
+      plan: 'Growth',
+      note: 'AI calling is an add-on on any plan, starting here. Calls are charged on connected minutes. Ask your partner for the add-on price.',
     },
     faqs: [
       {
