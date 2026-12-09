@@ -84,7 +84,7 @@ describe('pricing comparison table', () => {
     expect(addons).toBeTruthy();
     expect(addons.textContent).toContain('Own WhatsApp number');
     expect(addons.textContent).toContain('₹2,500');
-    expect(addons.textContent).toContain('Email dispatch + reminders');
+    expect(addons.textContent).toContain('Email dispatch');
     expect(addons.textContent).toContain('UPI payment collection');
     expect(addons.textContent).toContain('₹3,000');
 

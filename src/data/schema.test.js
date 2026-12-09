@@ -112,7 +112,7 @@ describe('pricing data (Customer Price List, 24 November 2026)', () => {
     expect(pricing.addons.length).toBe(4);
     expect(pricing.addons.map((a) => [a.label, a.annualPrice])).toEqual([
       ['Own WhatsApp number', 2500],
-      ['Email dispatch + reminders', 2500],
+      ['Email dispatch', 2500],
       ['UPI payment collection', 3000],
       ['Extra user', 3000],
     ]);

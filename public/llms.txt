@@ -6,7 +6,7 @@ Pricing (annual list price per business, GST extra): Growth ₹3,500 · Pro ₹6
 
 Add-ons (Bought separately on either plan · Prices per year + GST):
 - Own WhatsApp number (₹2,500/year): Automatic WhatsApp reminders and invoices from the customer’s own number. Meta charges at actuals, directly.
-- Email dispatch + reminders (₹2,500/year): Invoices and payment reminders also go out by email, automatically.
+- Email dispatch (₹2,500/year): Invoices also go out by email, automatically.
 - UPI payment collection (₹3,000/year): UPI links on every invoice at zero MDR, matched back into Tally.
 - Extra user (₹3,000/year): Every plan comes with 1 user. Each extra login for staff, salesmen or drivers is ₹3,000 a year + GST.
 

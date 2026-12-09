@@ -637,8 +637,6 @@ export const pricing = {
       highlighted: true,
     },
   ],
-  freeBanner:
-    'Bank statement import is unlimited on every plan. Sharing ledgers, invoices and reminders on WhatsApp and email by hand is free too. Automatic WhatsApp reminders and invoices need the customer’s own WhatsApp number, a \u20B92,500 add-on below.',
   // The capability matrix is the single source of truth for what each plan
   // carries. `from` is the index of the first plan in `plans` that includes
   // the row (`0` = Growth & Pro, `1` = Pro only).
@@ -684,10 +682,10 @@ export const pricing = {
       note: 'Automatic WhatsApp reminders and invoices from the customer’s own number. Meta charges at actuals, directly.',
     },
     {
-      label: 'Email dispatch + reminders',
+      label: 'Email dispatch',
       price: '\u20B92,500',
       annualPrice: 2500,
-      note: 'Invoices and payment reminders also go out by email, automatically.',
+      note: 'Invoices also go out by email, automatically.',
     },
     {
       label: 'UPI payment collection',
