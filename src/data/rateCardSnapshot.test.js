@@ -25,7 +25,7 @@ describe('rateCardSnapshot term math', () => {
     expect(Object.keys(snapshot.plans)).toEqual(['growth', 'pro']);
     expect(snapshot.addons).toEqual({
       own_whatsapp_number: { publicLabel: 'Own WhatsApp number', priceInr: 2500 },
-      email_dispatch_reminders: { publicLabel: 'Email dispatch + reminders', priceInr: 2500 },
+      email_dispatch_reminders: { publicLabel: 'Email dispatch', priceInr: 2500 },
       payment_collection: { publicLabel: 'UPI payment collection', priceInr: 3000 },
       extra_user: { publicLabel: 'Extra user', priceInr: 3000 },
     });

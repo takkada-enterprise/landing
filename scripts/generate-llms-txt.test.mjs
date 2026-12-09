@@ -141,7 +141,7 @@ describe('the committed public/llms.txt', () => {
   it('lists the priced add-ons from the Customer Price List', () => {
     const addonsBlock = committed.slice(committed.indexOf('Add-ons'), committed.indexOf('\n\n', committed.indexOf('Add-ons')));
     expect(addonsBlock).toContain('Own WhatsApp number (₹2,500/year)');
-    expect(addonsBlock).toContain('Email dispatch + reminders (₹2,500/year)');
+    expect(addonsBlock).toContain('Email dispatch (₹2,500/year)');
     expect(addonsBlock).toContain('UPI payment collection (₹3,000/year)');
     expect(addonsBlock).toContain('Extra user (₹3,000/year)');
   });

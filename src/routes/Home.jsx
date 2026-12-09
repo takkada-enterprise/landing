@@ -275,10 +275,6 @@ function Home({ seo = HOME_SEO }) {
 
             {/* Plan picker. Desktop shows both columns at once; below 900px
                 a table cannot, so this selects the single column on show. */}
-            <div className="rate-free-banner">
-              <span className="rate-free-tag">FREE</span>
-              <p>{pricing.freeBanner}</p>
-            </div>
             <div className="rate-picker" role="group" aria-label="Choose a plan to compare">
             {pricing.plans.map((plan, i) => (
               <button

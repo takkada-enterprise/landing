@@ -1,5 +1,5 @@
 {
-  "$comment": "The cross-surface pricing truth. scripts/checkRateCardDrift.mjs enforces site == snapshot (both directions, data + rendered HTML) in this repo's build gate. Customer Price List updated 2026-11-24: two plans (Growth ₹3,500, Pro ₹6,480) plus priced add-ons (Own WhatsApp number ₹2,500, Email dispatch + reminders ₹2,500, UPI payment collection ₹3,000, Extra user ₹3,000).",
+  "$comment": "The cross-surface pricing truth. scripts/checkRateCardDrift.mjs enforces site == snapshot (both directions, data + rendered HTML) in this repo's build gate. Customer Price List updated 2026-11-24: two plans (Growth ₹3,500, Pro ₹6,480) plus priced add-ons (Own WhatsApp number ₹2,500, Email dispatch ₹2,500, UPI payment collection ₹3,000, Extra user ₹3,000).",
   "termDiscount": 0,
   "termYears": 1,
   "plans": {
@@ -18,7 +18,7 @@
       "priceInr": 2500
     },
     "email_dispatch_reminders": {
-      "publicLabel": "Email dispatch + reminders",
+      "publicLabel": "Email dispatch",
       "priceInr": 2500
     },
     "payment_collection": {

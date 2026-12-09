@@ -3377,33 +3377,6 @@ body:has(.features-hub-hero) .site-nav:not(.scrolled):not(.menu-open) .nav-logo-
   overflow: clip;
 }
 
-.rate-free-banner {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 14px 18px;
-  margin-bottom: 18px;
-  border-radius: var(--radius-lg);
-  background: var(--color-wash);
-  border: 1px solid var(--color-border);
-}
-
-.rate-free-tag {
-  flex-shrink: 0;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  color: var(--color-primary);
-  padding-top: 2px;
-}
-
-.rate-free-banner p {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--color-text);
-}
-
 .rate-plan-meta {
   margin-top: 6px;
   font-size: 12.5px;

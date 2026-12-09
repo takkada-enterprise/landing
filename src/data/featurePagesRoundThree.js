@@ -1168,7 +1168,7 @@ export const ROUND_THREE = [
     planPointer: {
       plan: 'Growth',
       note:
-        'Manual email sharing of invoices and ledgers is free on every plan. Automated email dispatch + reminders is an add-on on either plan.',
+        'Manual email sharing of invoices and ledgers is free on every plan. Automated email dispatch is an add-on on either plan.',
     },
     faqs: [
       {
