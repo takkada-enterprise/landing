@@ -126,6 +126,22 @@ describe('brand logo assets', () => {
     expect(footer.textContent).toContain(`© ${new Date().getFullYear()} ${contactInfo.company}.`);
     expect(contactInfo.company).toBe('Pay Saathi Innovation LLP');
   });
+
+  it('renders distinct App Store and Google Play badges with store links in footer-brand', () => {
+    const brand = renderLayout().querySelector('.footer-brand');
+    const storeLinks = [...brand.querySelectorAll('.footer-store-badges a')];
+    expect(storeLinks).toHaveLength(2);
+    expect(storeLinks.map((a) => a.getAttribute('href'))).toEqual([
+      'https://apps.apple.com/in/app/takkada-gst-billing-invoice/id6755435132',
+      'https://play.google.com/store/apps/details?id=com.paysaathi.takkadaapp',
+    ]);
+    const labels = storeLinks.map((a) => a.getAttribute('aria-label'));
+    expect(labels).toEqual(['Available on the App Store', 'Get it on Google Play']);
+    const svgs = storeLinks.map((a) => a.querySelector('svg')?.innerHTML);
+    expect(svgs[0]).toBeTruthy();
+    expect(svgs[1]).toBeTruthy();
+    expect(svgs[0]).not.toBe(svgs[1]);
+  });
 });
 
 // The nav "Features" slot used to scroll to the homepage #features section.

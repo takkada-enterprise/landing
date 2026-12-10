@@ -544,6 +544,64 @@ function SiteFooter() {
                   />
                 </a>
               </div>
+              <div className="footer-store-badges">
+                <a
+                  href="https://apps.apple.com/in/app/takkada-gst-billing-invoice/id6755435132"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer-store-badge"
+                  aria-label="Available on the App Store"
+                >
+                  <svg
+                    viewBox="0 0 152 44"
+                    width="136"
+                    height="40"
+                    role="img"
+                    aria-label="Available on the App Store"
+                  >
+                    <rect x="0.75" y="0.75" width="150.5" height="42.5" rx="7.25" fill="#000000" stroke="#A6A6A6" strokeWidth="1.5" />
+                    <path
+                      d="M27.6 22.8c0-3.3 2.7-4.9 2.8-5-1.5-2.2-3.9-2.5-4.7-2.6-2-.2-3.9 1.2-4.9 1.2s-2.6-1.2-4.2-1.1c-2.2 0-4.2 1.3-5.3 3.2-2.3 3.9-.6 9.8 1.6 13 1.1 1.6 2.4 3.3 4.1 3.2 1.6-.1 2.3-1.1 4.3-1.1 2 0 2.6 1.1 4.3 1 1.8 0 2.9-1.6 4-3.2 1.3-1.8 1.8-3.6 1.8-3.7-.1 0-3.8-1.4-3.8-4.9zm-3.2-9.2c.9-1.1 1.5-2.6 1.3-4.1-1.3.1-2.9.9-3.8 2-.8.9-1.5 2.5-1.3 4 1.5.1 3-.7 3.8-1.9z"
+                      fill="#FFFFFF"
+                    />
+                    <text x="41" y="16" fill="#FFFFFF" fontFamily="var(--font-sans)" fontSize="9.5" fontWeight="500" letterSpacing="0.2">
+                      Available on the
+                    </text>
+                    <text x="40.5" y="31.5" fill="#FFFFFF" fontFamily="var(--font-sans)" fontSize="17" fontWeight="600" letterSpacing="-0.3">
+                      App Store
+                    </text>
+                  </svg>
+                </a>
+                <a
+                  href="https://play.google.com/store/apps/details?id=com.paysaathi.takkadaapp"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer-store-badge"
+                  aria-label="Get it on Google Play"
+                >
+                  <svg
+                    viewBox="0 0 152 44"
+                    width="136"
+                    height="40"
+                    role="img"
+                    aria-label="Get it on Google Play"
+                  >
+                    <rect x="0.75" y="0.75" width="150.5" height="42.5" rx="7.25" fill="#000000" stroke="#A6A6A6" strokeWidth="1.5" />
+                    <g transform="translate(12, 9)">
+                      <path d="M1.1 0.5C0.8 0.8 0.6 1.3 0.6 2v22c0 .7.2 1.2.5 1.5l.1.1 12.3-12.3v-.3L1.2.4l-.1.1z" fill="#4285F4" />
+                      <path d="M17.6 17.4l-4.1-4.1v-.3l4.1-4.1.1.1 4.9 2.8c1.4.8 1.4 2.1 0 2.9l-4.9 2.8-.1-.1z" fill="#FBBC05" />
+                      <path d="M17.7 17.3L13.5 13.1 1.1 25.5c.5.5 1.2.5 2.1.1l14.5-8.3" fill="#EA4335" />
+                      <path d="M17.7 8.9L3.2.6C2.3.1 1.6.2 1.1.7l12.4 12.4 4.2-4.2z" fill="#34A853" />
+                    </g>
+                    <text x="41" y="15.5" fill="#FFFFFF" fontFamily="var(--font-sans)" fontSize="8.8" fontWeight="600" letterSpacing="0.5">
+                      GET IT ON
+                    </text>
+                    <text x="40.5" y="31.5" fill="#FFFFFF" fontFamily="var(--font-sans)" fontSize="16" fontWeight="600" letterSpacing="-0.2">
+                      Google Play
+                    </text>
+                  </svg>
+                </a>
+              </div>
             </div>
           </div>
           <div className="footer-columns">
