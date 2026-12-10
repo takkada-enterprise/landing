@@ -2462,6 +2462,36 @@ body:has(.features-hub-hero) .site-nav:not(.scrolled):not(.menu-open) .nav-logo-
   filter: brightness(0) invert(1);
 }
 
+.footer-store-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-store-badge {
+  display: inline-flex;
+  border-radius: 8px;
+  transition: transform 150ms var(--ease-out), opacity 150ms var(--ease-out);
+}
+
+.footer-store-badge svg {
+  display: block;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footer-store-badge:hover {
+    transform: translateY(-1px);
+    opacity: 0.92;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-store-badge {
+    transition: none;
+  }
+}
+
 /* ── Tally Connector Download ── */
 .tally-download {
   max-width: 680px;
