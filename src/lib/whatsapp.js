@@ -33,6 +33,8 @@ export const WHATSAPP_MESSAGES = {
     'Hi, I am in Pune and want to see Takkada for my business with support from Value Data System and partners.',
   'pune-custom-erp':
     'Hi, I am in Pune and have custom ERP requirements. I want to discuss designing Takkada around my business needs.',
+  partners:
+    'Hi, I want to become a Takkada Partner and earn recurring commission alongside my client network.',
   'final-cta':
     'Hi, I want to set up Takkada for my business. What is the next step?',
   'icp-mobile-tally':
