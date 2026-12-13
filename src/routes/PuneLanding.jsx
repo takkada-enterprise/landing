@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Link from '../components/SiteLink.jsx';
 import {
   ArrowRight,
+  Award,
   BadgeCheck,
   BarChart3,
   Boxes,
@@ -113,33 +114,57 @@ const KEY_CAPABILITIES = [
 const VALUE_DATA_PILLARS = [
   {
     step: '01',
-    icon: BadgeCheck,
-    title: 'Local Execution Expertise',
-    body: 'Value Data System and its partners bring seasoned hands-on expertise in business software rollouts, GST workflows, inventory controls, and multi-user operations across Pune.',
+    icon: Sparkles,
+    title: 'Always Up-to-Date Tech',
+    body: 'Continuously upgraded on modern technology so your business never gets stuck on outdated software.',
   },
   {
     step: '02',
     icon: Layers,
-    title: 'Industry-Specific Setup',
-    body: 'Every trade bills, stores, and dispatches differently. Your setup is configured around your exact pricing slabs, godown structure, scheme logic, and sales hierarchy.',
+    title: 'Built Around Your ROI',
+    body: 'Custom ERP workflows tailored to your daily operations to save staff hours and raise efficiency.',
   },
   {
     step: '03',
-    icon: Handshake,
-    title: 'Full Support & Execution',
-    body: 'From installation, accounting sync, WhatsApp configuration, and e-way bill activation to team training and daily troubleshooting, Value Data System and its partners handle it end to end.',
+    icon: TrendingUp,
+    title: 'Scales as You Grow',
+    body: 'Starts with local operations and expands smoothly across branches, warehouses, and multi-company reporting.',
   },
   {
     step: '04',
-    icon: TrendingUp,
-    title: 'Flexible & Modular Scale',
-    body: 'Start with GST billing, inventory, and 20+ mobile reports, then switch on salesman tracking, dispatch POD, AI calling, or custom ERP workflows whenever you need them.',
+    icon: ShieldCheck,
+    title: 'Reliable Security & Support',
+    body: 'Dependable software backed by strict security controls, steady performance, and long-term local support.',
   },
   {
     step: '05',
-    icon: ShieldCheck,
-    title: 'Compliance & Book Accuracy',
-    body: 'Accurate e-invoicing, verified e-way bills, and clean ledger reconciliation minimize manual errors and keep every statutory register audit-ready.',
+    icon: Handshake,
+    title: (
+      <>
+        <span className="tabular-nums">11+</span> Years Partner Network
+      </>
+    ),
+    body: (
+      <>
+        Value Data System works with channel partners across the region for over{' '}
+        <span className="tabular-nums">11</span> years to deliver proven setups.
+      </>
+    ),
+  },
+  {
+    step: '06',
+    icon: BadgeCheck,
+    title: (
+      <>
+        <span className="tabular-nums">30+</span> Years Domain Experience
+      </>
+    ),
+    body: (
+      <>
+        Over <span className="tabular-nums">30</span> years of industry experience helps VDS
+        consult quickly and map the right workflow from day one.
+      </>
+    ),
   },
 ];
 
@@ -315,7 +340,7 @@ export default function PuneLanding() {
             {VALUE_DATA_PILLARS.map((pillar) => {
               const Icon = pillar.icon;
               return (
-                <article key={pillar.title} className="pune-pillar-card">
+                <article key={pillar.step} className="pune-pillar-card">
                   <div className="pune-pillar-head">
                     <span className="pune-pillar-step tabular-nums">{pillar.step}</span>
                     <span className="pune-icon-box" aria-hidden="true">
@@ -327,6 +352,14 @@ export default function PuneLanding() {
                 </article>
               );
             })}
+          </div>
+
+          <div className="pune-ca-note">
+            <Award size={20} aria-hidden="true" />
+            <span>
+              <strong>Trusted by accounting professionals:</strong> Personally recognised by CA
+              Chapters across the region while working with Tally.
+            </span>
           </div>
 
           <div className="pune-section-wa">

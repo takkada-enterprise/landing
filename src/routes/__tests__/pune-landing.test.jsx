@@ -34,6 +34,9 @@ describe('PuneLanding route (/pune)', () => {
     expect(container.textContent).toMatch(/On-ground support and implementation in Pune and nearby areas/i);
     expect(container.textContent).toMatch(/Value Data System and its partners/i);
     expect(container.textContent).toMatch(/full.*support/i);
+    expect(container.textContent).toMatch(/11\+\s*Years Partner Network/i);
+    expect(container.textContent).toMatch(/30\+\s*Years Domain Experience/i);
+    expect(container.textContent).toMatch(/Personally recognised by CA Chapters across the region while working with Tally/i);
   });
 
   it('covers all requested Takkada capabilities', () => {
