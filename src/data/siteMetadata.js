@@ -202,5 +202,17 @@ export const routeMetadata = [
     changefreq: 'monthly',
     priority: 0.8,
   },
+  {
+    path: '/pune',
+    llms: {
+      section: 'Key pages',
+      title: 'Takkada in Pune (Value Data System)',
+      summary:
+        'GST billing, e-way billing, payment reminders, AI calling, stock inventory, 20+ Tally reports, salesman access, own-number WhatsApp, dispatch and custom ERP in Pune and nearby areas with full support from Value Data System and its partners.',
+    },
+    sourceFile: 'src/routes/PuneLanding.jsx',
+    changefreq: 'monthly',
+    priority: 0.8,
+  },
   ...featureRouteMetadata,
 ];

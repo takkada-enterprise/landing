@@ -1,4 +1,5 @@
 import { ArrowRight, MapPin, Phone, Mail, Clock } from 'lucide-react';
+import Link from '../components/SiteLink.jsx';
 import CompanyPageLayout from '../components/CompanyPageLayout';
 import CTAButton from '../components/CTAButton';
 import Seo from '../components/Seo';
@@ -64,6 +65,10 @@ function ContactUs() {
           <h3>Company Details</h3>
           <p><strong>{contactInfo.company}</strong></p>
           <p>Bobagh, Ulubari, Guwahati, Assam, 781008, India</p>
+          <p>
+            Looking for local onboarding in Pune &amp; nearby areas?{' '}
+            <Link to="/pune">See Takkada Pune with Value Data System</Link>.
+          </p>
         </div>
       </article>
     </CompanyPageLayout>

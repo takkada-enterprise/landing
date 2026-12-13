@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import Link from '../components/SiteLink.jsx';
 import { ArrowRight, BadgeIndianRupee, Handshake, MessageCircle, Workflow } from 'lucide-react';
 import Seo from '../components/Seo';
 import CTAButton from '../components/CTAButton';
@@ -221,7 +222,7 @@ function Partners() {
               Book a <span className="tabular-nums">20</span>-minute call.
             </h2>
             <p>
-              We will walk through their Tally setup, the receivables shape, and exactly what changes when Takkada goes on top.
+              We will walk through their Tally setup, the receivables shape, and exactly what changes when Takkada goes on top. For businesses in Pune and nearby areas, see <Link to="/pune" style={{ color: '#9CCBEA', textDecoration: 'underline' }}>local execution with Value Data System</Link>.
             </p>
             <div className="final-cta-actions">
               <CTAButton variant="dark" type="button" onClick={openPartnerModal}>

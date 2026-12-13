@@ -153,7 +153,10 @@
 :root .blog-post-body h3,
 :root .blog-related-heading,
 :root .blog-related-title,
-:root .features-hub-group-title {
+:root .features-hub-group-title,
+:root .pune-custom-title,
+:root .pune-cta-title,
+:root .pune-card-title {
   font-weight: var(--weight-display);
 }
 
