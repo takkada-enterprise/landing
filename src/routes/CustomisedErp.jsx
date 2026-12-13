@@ -347,7 +347,8 @@ export default function CustomisedErp() {
             <h2 className="erp-cta-title">Tell Us About Your Setup</h2>
             <p className="erp-cta-body">
               Whether you need automated FMCG billing, multi-company consolidation, or custom WhatsApp invoice workflows,
-              our team will configure an ERP setup built for your exact distribution business.
+              our team will configure an ERP setup built for your exact distribution business. Businesses in Pune and
+              nearby areas can also explore <Link to="/pune" style={{ color: '#9CCBEA', textDecoration: 'underline' }}>local support with Value Data System</Link>.
             </p>
             <div className="erp-cta-buttons">
               <WhatsAppCTA context="customised-erp" variant="primary">

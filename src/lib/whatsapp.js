@@ -29,6 +29,10 @@ export const WHATSAPP_MESSAGES = {
     'Hi, I read the bigger setups part on takkada.com. I want to talk about running this across my companies, or on my own server.',
   'customised-erp':
     'Hi, I am looking at Customised ERP on takkada.com and want to discuss custom modules for my business.',
+  pune:
+    'Hi, I am in Pune and want to see Takkada for my business with support from Value Data System and partners.',
+  'pune-custom-erp':
+    'Hi, I am in Pune and have custom ERP requirements. I want to discuss designing Takkada around my business needs.',
   'final-cta':
     'Hi, I want to set up Takkada for my business. What is the next step?',
   'icp-mobile-tally':
