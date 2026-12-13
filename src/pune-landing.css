@@ -143,19 +143,44 @@
   font-size: 13.5px;
 }
 
-/* ── Value Data System 5 Pillars ── */
+/* ── Value Data System 6 Pillars ── */
 .pune-pillars-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
 }
 
 .pune-pillar-card {
-  background: var(--color-bg);
+  background: var(--color-white);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   padding: 26px;
   box-shadow: var(--shadow-xs);
+}
+
+.pune-ca-note {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  max-width: 780px;
+}
+
+.pune-ca-note svg {
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.pune-ca-note strong {
+  color: var(--color-text);
 }
 
 .pune-pillar-head {
@@ -295,6 +320,7 @@
 
 @media (max-width: 1024px) {
   .pune-cap-grid,
+  .pune-pillars-grid,
   .pune-industries-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -307,6 +333,7 @@
   }
 
   .pune-cap-grid,
+  .pune-pillars-grid,
   .pune-industries-grid {
     grid-template-columns: 1fr;
   }
