@@ -2105,7 +2105,7 @@ export const SECOND_BATCH = [
     },
     planPointer: {
       plan: 'Growth',
-      note: 'Reading an order or a supplier bill from a photo or PDF starts on Growth (50 bill imports a year in Growth, 300 in Pro).',
+      note: 'Reading an order or a supplier bill from a photo or PDF starts on Growth (50 free bill imports a year in Growth, 300 free in Pro).',
     },
     faqs: [
       {
