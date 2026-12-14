@@ -708,7 +708,7 @@ const FIRST_BATCH = [
     planPointer: {
       plan: 'Growth',
       note:
-        'E-invoice with IRN and QR from the phone starts on the Growth plan (300/year in Growth, 600/year in Pro), together with e-way bills.',
+        'E-invoice with IRN and QR from the phone starts on the Growth plan (300/year free in Growth, 600/year free in Pro), together with e-way bills.',
     },
     faqs: [
       {
@@ -863,7 +863,7 @@ const FIRST_BATCH = [
     planPointer: {
       plan: 'Growth',
       note:
-        'E-way bills from the phone start on the Growth plan (300/year in Growth, 600/year in Pro), together with e-invoicing.',
+        'E-way bills from the phone start on the Growth plan (300/year free in Growth, 600/year free in Pro), together with e-invoicing.',
     },
     faqs: [
       {
@@ -1331,7 +1331,7 @@ const FIRST_BATCH = [
     planPointer: {
       plan: 'Growth',
       note:
-        'Import from PDF starts on the Growth plan (50 bill imports a year in Growth, 300 in Pro), along with unlimited bank statement import.',
+        'Import from PDF starts on the Growth plan (50 free bill imports a year in Growth, 300 free in Pro), along with unlimited bank statement import.',
     },
     faqs: [
       {

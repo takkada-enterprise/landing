@@ -153,6 +153,17 @@ describe('pricing comparison table', () => {
       pricing.plans.length
     );
   });
+
+  it('marks included e-invoices, e-way bills, and bill imports as free on Growth and Pro', () => {
+    const container = renderHome();
+    const quotas = [...container.querySelectorAll('.rate-plan-quota')].map((el) => el.textContent);
+    expect(quotas).toEqual([
+      '300 free e-invoices + e-way bills · 50 free bill imports a year',
+      '600 free e-invoices + e-way bills · 300 free bill imports a year',
+    ]);
+    expect(container.textContent).toContain('(300/yr free in Growth, 600/yr free in Pro)');
+    expect(container.textContent).toContain('(50/yr free in Growth, 300/yr free in Pro)');
+  });
 });
 
 describe('customised ERP pathway', () => {
