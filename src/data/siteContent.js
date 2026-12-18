@@ -822,6 +822,7 @@ export const footerColumns = [
       // Sitewide link to the new reports' question page (2026-11-10); the hub is
       // already in the Features column.
       { label: 'Sales insights', page: 'sales-insights-tally' },
+      { label: 'Excel to Tally Converter', page: 'excel-to-tally' },
     ],
   },
   {

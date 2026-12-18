@@ -126,6 +126,7 @@
    at its natural weight. */
 :root .hero-title,
 :root .partner-hero-title,
+:root .ett-hero-title,
 :root .final-cta-content h2,
 :root .company-article h1,
 :root .blog-post-title,
@@ -156,6 +157,7 @@
 :root .blog-related-title,
 :root .features-hub-group-title,
 :root .partner-form-title,
+:root .ett-section-heading,
 :root .pune-custom-title,
 :root .pune-cta-title,
 :root .pune-card-title {

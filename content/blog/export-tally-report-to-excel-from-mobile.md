@@ -5,7 +5,7 @@ meta_title: "Export Tally Report to Excel from Mobile"
 meta_description: "Export a Tally report to Excel from mobile for 11 reports via a chooser. Receivables Ageing and Customer Analytics are PDF only. Daybook is PDF or CSV."
 primary_keyword: "export tally report to excel from mobile"
 date: "2026-08-26"
-updated: "2026-11-10"
+updated: "2026-12-18"
 author: "founder"
 category: "How-To"
 excerpt: "At 9:10 the CA asks for the Trial Balance as a sheet while the owner is still at Fancy Bazaar. Eleven Tally reports export to Excel from the phone. Two are PDF only. Daybook is PDF or CSV."
@@ -139,4 +139,4 @@ A: No. Tally-format export is the layout Tally itself prints, and it exists for 
 
 A: No. Bills Receivable ageing is always as of today. You can edit the ageing slabs on the phone, and the Excel file follows those slabs. Daybook is the action report with Today, Yesterday, Last 7 days, Last 30 days and Custom. Ledger statement and godown reports have their own date presets.
 
-Takkada is Tally on mobile for Indian distributors: billing, stock, ledgers and collections in one app. [Book a free demo](https://calendar.notion.so/meet/ronakmalu/takkada).
+Takkada is Tally on mobile for Indian distributors: billing, stock, ledgers and collections in one app. [Book a free demo](https://calendar.notion.so/meet/ronakmalu/takkada). Looking to push sales invoices from Excel back into Tally? Try our browser-only [Excel to Tally converter](/excel-to-tally/).

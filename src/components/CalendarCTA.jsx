@@ -15,6 +15,7 @@ function CalendarCTA({
   variant = 'button',
   buttonVariant = 'secondary',
   className = '',
+  onClick,
   children,
 }) {
   const label = children || (
@@ -31,10 +32,12 @@ function CalendarCTA({
   const handleClick = (event) => {
     if (!phoneModal) {
       track('calendar_open', { cta_context: context });
+      if (onClick) onClick(event);
       return;
     }
     event.preventDefault();
     track('calendar_cta_click', { cta_context: context });
+    if (onClick) onClick(event);
     phoneModal.openWith();
   };
 

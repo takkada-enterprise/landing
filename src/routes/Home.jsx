@@ -243,7 +243,12 @@ function Home({ seo = HOME_SEO }) {
             <a href={appLinks.tallyConnector} className="cta-btn cta-btn--outline-light" download>
               <Download size={16} /> Download Tally Connector
             </a>
-            <p className="hv3-tally-download-note">{tallyTrust.downloadNote}</p>
+            <p className="hv3-tally-download-note">
+              {tallyTrust.downloadNote}{' '}
+              <Link to="/excel-to-tally" className="hv3-tally-tool-link">
+                Try the free Excel to Tally XML converter
+              </Link>
+            </p>
           </div>
         </div>
       </section>

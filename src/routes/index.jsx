@@ -16,6 +16,7 @@ import Partners from './Partners';
 import Features from './Features';
 import CustomisedErp from './CustomisedErp';
 import PuneLanding from './PuneLanding';
+import ExcelToTally from './ExcelToTally';
 import FeaturePage from '../components/FeaturePage';
 import { routeMetadata } from '../data/siteMetadata';
 import { FEATURE_PAGES, featurePagePath } from '../data/featurePages';
@@ -47,6 +48,7 @@ const ELEMENT_FOR_PATH = {
   '/become-a-partner': <Partners />,
   '/customised-erp': <CustomisedErp />,
   '/pune': <PuneLanding />,
+  '/excel-to-tally': <ExcelToTally />,
 };
 
 const children = routeMetadata.map(({ path }) => {

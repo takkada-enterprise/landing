@@ -35,6 +35,10 @@ export const WHATSAPP_MESSAGES = {
     'Hi, I am in Pune and have custom ERP requirements. I want to discuss designing Takkada around my business needs.',
   partners:
     'Hi, I want to become a Takkada Partner and earn recurring commission alongside my client network.',
+  'excel-to-tally':
+    'Hi, I used the Excel to Tally converter on takkada.com and want to see Takkada on mobile.',
+  'excel-to-tally-error':
+    'Hi, my Excel to Tally XML import failed and I need help with the error.',
   'final-cta':
     'Hi, I want to set up Takkada for my business. What is the next step?',
   'icp-mobile-tally':
