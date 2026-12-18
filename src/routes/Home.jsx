@@ -147,7 +147,7 @@ function Home({ seo = HOME_SEO }) {
                   <blockquote className="hv3-letter-quote">&ldquo;{l.quote}&rdquo;</blockquote>
                   <figcaption className="hv3-letter-by">
                     <strong>{l.name}</strong>, {l.company}
-                    <span>{l.detail} &middot; {l.source}</span>
+                    <span>{l.detail}{l.source ? ` \u00B7 ${l.source}` : ''}</span>
                   </figcaption>
                 </div>
               </figure>

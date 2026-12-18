@@ -31,6 +31,7 @@ export const navLinks = [
   // does. `disclosure` opts this entry into the desktop panel in Layout.jsx —
   // it stays an ordinary link everywhere else, the mobile menu included.
   { label: 'Features', href: '/features', disclosure: 'features' },
+  { label: 'Testimonials', href: '#customer-stories' },
   // The one documented exception to "no homepage-section anchors in the top
   // level": there is no standalone pricing page to point at, and creating one
   // is out of scope. Revisit if a /pricing route ever ships.
@@ -472,7 +473,6 @@ export const writtenTestimonials = [
     company: 'Orbin Forge',
     detail: 'Industrial manufacturing, Gondal, Gujarat',
     logo: '/assets/testimonials/orbin-forge-logo.jpg',
-    source: 'From an email to our team',
   },
 ];
 
