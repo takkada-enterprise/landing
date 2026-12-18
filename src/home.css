@@ -1015,6 +1015,16 @@ html.js .home-v3 .hv3-feature.reveal {
   margin: 0;
 }
 
+.home-v3 .hv3-tally-tool-link {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.home-v3 .hv3-tally-tool-link:hover {
+  color: var(--color-accent);
+}
+
 /* ═══════════ Verified Customer Video Stories ═══════════ */
 .home-v3 .hv3-stories {
   padding: 96px 0;

@@ -4,6 +4,7 @@ slug: "customer-invoice-import-moving-to-tally"
 meta_description: "Customer invoice import for businesses moving to Tally: read invoices issued in your old billing software, check customer, items and tax, save them in Tally."
 primary_keyword: "customer invoice import"
 date: "2026-10-11"
+updated: "2026-12-18"
 author: "harsh"
 category: "Autopilot"
 excerpt: "You switched to Tally mid-month, and the invoices you already issued from the old billing software still need to be in the books. Here is how to bring them across one by one."
@@ -31,7 +32,7 @@ Then the invoice opens on the normal invoice screen, where you check the sales l
 
 Each invoice is its own import, so plan this for the gap period rather than for years of history. The work changes from typing an invoice to checking one, which is faster, and the original document is shown on the customer screen for comparison. Your customer hears nothing from it, which matters when the bill went to them weeks ago.
 
-The [Import purchase from PDF](/import-purchase-from-pdf) page shows the purchase side of the same import feature, and the [guide to importing purchase bills into Tally](/blog/import-purchase-bills-into-tally-photo-pdf) covers the full series.
+The [Import purchase from PDF](/import-purchase-from-pdf) page shows the purchase side of the same import feature, and the [guide to importing purchase bills into Tally](/blog/import-purchase-bills-into-tally-photo-pdf) covers the full series. If your past sales invoices are stored in a spreadsheet, use our free [Excel to Tally XML converter](/excel-to-tally/) to turn them into ready-to-import Tally sales vouchers inside your browser.
 
 ## Frequently Asked Questions
 

@@ -147,7 +147,7 @@ function Home({ seo = HOME_SEO }) {
                   <blockquote className="hv3-letter-quote">&ldquo;{l.quote}&rdquo;</blockquote>
                   <figcaption className="hv3-letter-by">
                     <strong>{l.name}</strong>, {l.company}
-                    <span>{l.detail} &middot; {l.source}</span>
+                    <span>{l.detail}{l.source ? ` \u00B7 ${l.source}` : ''}</span>
                   </figcaption>
                 </div>
               </figure>
@@ -243,7 +243,12 @@ function Home({ seo = HOME_SEO }) {
             <a href={appLinks.tallyConnector} className="cta-btn cta-btn--outline-light" download>
               <Download size={16} /> Download Tally Connector
             </a>
-            <p className="hv3-tally-download-note">{tallyTrust.downloadNote}</p>
+            <p className="hv3-tally-download-note">
+              {tallyTrust.downloadNote}{' '}
+              <Link to="/excel-to-tally" className="hv3-tally-tool-link">
+                Try the free Excel to Tally XML converter
+              </Link>
+            </p>
           </div>
         </div>
       </section>

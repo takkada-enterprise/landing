@@ -216,6 +216,17 @@ describe('the hero: headline, tap line, tagline', () => {
   });
 });
 
+describe('written testimonials', () => {
+  it('shows Orbin Forge detail without the email source attribution', () => {
+    const { container } = renderHome();
+    const by = container.querySelector('.hv3-letter-by');
+    expect(by).toBeTruthy();
+    expect(by.textContent).toContain('Nirav Padalia, Orbin Forge');
+    expect(by.textContent).toContain('Industrial manufacturing, Gondal, Gujarat');
+    expect(by.textContent).not.toMatch(/from an email/i);
+  });
+});
+
 describe('anchor contract (no dead anchors, CLAUDE.md §11.6)', () => {
   it('gives every nav and footer hash link a matching element id on Home', () => {
     const { container } = renderHome();

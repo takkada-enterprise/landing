@@ -214,5 +214,17 @@ export const routeMetadata = [
     changefreq: 'monthly',
     priority: 0.8,
   },
+  {
+    path: '/excel-to-tally',
+    llms: {
+      section: 'Key pages',
+      title: 'Free Excel to Tally Converter',
+      summary:
+        'Free browser-only tool to convert Excel sales invoice sheets into TallyPrime and Tally.ERP 9 XML files locally on your device.',
+    },
+    sourceFile: 'src/routes/ExcelToTally.jsx',
+    changefreq: 'monthly',
+    priority: 0.9,
+  },
   ...featureRouteMetadata,
 ];

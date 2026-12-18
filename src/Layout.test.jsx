@@ -319,9 +319,14 @@ describe('header top level', () => {
     expect(navLinks.map((l) => l.label)).not.toContain('Product');
   });
 
-  it('leaves #pricing as the only homepage anchor in the top level', () => {
-    // Documented exception: no standalone pricing page exists to point at.
-    expect(navLinks.filter((l) => l.href.startsWith('#')).map((l) => l.href)).toEqual(['#pricing']);
+  it('points top-level homepage anchors only to Testimonials (#customer-stories) and Pricing (#pricing)', () => {
+    expect(navLinks.filter((l) => l.href.startsWith('#')).map((l) => l.href)).toEqual([
+      '#customer-stories',
+      '#pricing',
+    ]);
+    const layout = renderLayout();
+    expect(layout.querySelector('.nav-links a[href="/#customer-stories"]')).toBeTruthy();
+    expect(layout.querySelector('.mobile-nav-links a[href="/#customer-stories"]')).toBeTruthy();
   });
 
   // A Windows installer wearing pill chrome read as a peer of "Book a call" to

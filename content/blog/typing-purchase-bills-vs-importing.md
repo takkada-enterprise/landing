@@ -4,6 +4,7 @@ slug: "typing-purchase-bills-vs-importing"
 meta_description: "Typing purchase bills by hand vs importing them from a photo or PDF: where the time goes, where mistakes creep in, and what each way still needs from you."
 primary_keyword: "typing purchase bills"
 date: "2026-10-11"
+updated: "2026-12-18"
 author: "harsh"
 category: "Comparisons"
 excerpt: "Both ways end with a purchase voucher in Tally. Here is an honest side-by-side of typing each bill yourself and importing it from a photo, and what each still needs from you."
@@ -36,7 +37,7 @@ The checks matter too. When typing, there is no prompt if the lines add up to â‚
 
 You are still the one who decides. Importing reads the bill as a suggestion, and the app's own help says to check every party, item and amount before you create anything. Rates and discounts are never carried from an old bill, so a supplier's price change lands as printed. Once saved, the voucher reaches Tally the same way a typed one made in the app does.
 
-The [Import purchase from PDF](/import-purchase-from-pdf) page shows the screens, and the [guide to importing purchase bills into Tally](/blog/import-purchase-bills-into-tally-photo-pdf) covers the full flow.
+The [Import purchase from PDF](/import-purchase-from-pdf) page shows the screens, and the [guide to importing purchase bills into Tally](/blog/import-purchase-bills-into-tally-photo-pdf) covers the full flow. For sales bills sitting in spreadsheets, our free [Excel to Tally converter](/excel-to-tally/) generates balanced Tally XML files without uploading your file.
 
 ## Frequently Asked Questions
 
