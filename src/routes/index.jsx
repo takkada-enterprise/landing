@@ -17,6 +17,11 @@ import Features from './Features';
 import CustomisedErp from './CustomisedErp';
 import PuneLanding from './PuneLanding';
 import ExcelToTally from './ExcelToTally';
+import FreeInvoiceGenerator from './FreeInvoiceGenerator';
+import PurchaseOrderGenerator from './PurchaseOrderGenerator';
+import GstCalculator from './GstCalculator';
+import GstLateFeeCalculator from './GstLateFeeCalculator';
+import BusinessLoanEmiCalculator from './BusinessLoanEmiCalculator';
 import FeaturePage from '../components/FeaturePage';
 import { routeMetadata } from '../data/siteMetadata';
 import { FEATURE_PAGES, featurePagePath } from '../data/featurePages';
@@ -49,6 +54,11 @@ const ELEMENT_FOR_PATH = {
   '/customised-erp': <CustomisedErp />,
   '/pune': <PuneLanding />,
   '/excel-to-tally': <ExcelToTally />,
+  '/free-invoice-generator': <FreeInvoiceGenerator />,
+  '/purchase-order-generator': <PurchaseOrderGenerator />,
+  '/gst-calculator': <GstCalculator />,
+  '/gst-late-fee-calculator': <GstLateFeeCalculator />,
+  '/business-loan-emi-calculator': <BusinessLoanEmiCalculator />,
 };
 
 const children = routeMetadata.map(({ path }) => {

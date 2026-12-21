@@ -1,5 +1,6 @@
 import { featureFooterLinks } from './featurePages.js';
 import { LEAD_FEATURE_SLUGS } from './featureGroups.js';
+import { FREE_TOOLS } from './freeTools.js';
 
 // The footer's Features column, curated 2026-08-11 down to the lead tier. It
 // used to carry every feature page, which past ten links spilled into a
@@ -822,7 +823,6 @@ export const footerColumns = [
       // Sitewide link to the new reports' question page (2026-11-10); the hub is
       // already in the Features column.
       { label: 'Sales insights', page: 'sales-insights-tally' },
-      { label: 'Excel to Tally Converter', page: 'excel-to-tally' },
     ],
   },
   {
@@ -831,6 +831,11 @@ export const footerColumns = [
     // well as across to each page. See leadFooterLinks above for why the
     // column stops at the lead tier.
     links: [{ label: 'All features', page: 'features' }, ...leadFooterLinks],
+  },
+  {
+    // Every free tool page, from the one list in src/data/freeTools.js.
+    title: 'Free tools',
+    links: FREE_TOOLS.map((t) => ({ label: t.label, page: t.path.slice(1) })),
   },
   {
     title: 'Company',

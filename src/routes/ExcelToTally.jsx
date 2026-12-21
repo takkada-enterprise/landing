@@ -140,7 +140,14 @@ export default function ExcelToTally() {
         typeof file.arrayBuffer === 'function'
           ? await file.arrayBuffer()
           : await new Response(file).arrayBuffer();
-      const workbook = XLSX.read(buffer, { type: 'array', cellDates: false });
+      const ext = (file.name.split('.').pop() || '').toLowerCase();
+      // Pass raw: true for CSV files so SheetJS keeps "01-12-2026" as text rather
+      // than auto-parsing it as a US MM-DD-YYYY date before our parser runs.
+      const readOptions =
+        ext === 'csv'
+          ? { type: 'array', cellDates: false, raw: true }
+          : { type: 'array', cellDates: false };
+      const workbook = XLSX.read(buffer, readOptions);
       const firstSheetName = workbook.SheetNames[0];
       if (!firstSheetName) {
         setValidRows([]);
@@ -162,7 +169,6 @@ export default function ExcelToTally() {
         blankrows: false,
       });
 
-      const ext = (file.name.split('.').pop() || '').toLowerCase();
       track('file_uploaded', { file_ext: ext, raw_rows: Math.max(0, matrix.length - 1) });
 
       const extracted = extractRowsFromMatrix(matrix);
@@ -791,9 +797,10 @@ export default function ExcelToTally() {
                 <strong>negative</strong> <code>AMOUNT</code> equal to <code>-Invoice Total</code>.
               </li>
               <li>
-                <strong>Sales, GST, and Round Off entries:</strong> Each credit ledger carries{' '}
-                <code>ISDEEMEDPOSITIVE</code> set to <code>No</code> and a positive{' '}
-                <code>AMOUNT</code> (or negative when Round Off reduces the invoice total).
+                <strong>Sales, GST, and Round Off entries:</strong> Each positive credit ledger
+                entry carries <code>ISDEEMEDPOSITIVE</code> set to <code>No</code>, while any
+                negative Round Off reduction carries <code>ISDEEMEDPOSITIVE</code> set to{' '}
+                <code>Yes</code> with a negative <code>AMOUNT</code>.
               </li>
               <li>
                 <strong>Zero-sum balance &amp; XML escaping:</strong> Every voucher&rsquo;s ledger
