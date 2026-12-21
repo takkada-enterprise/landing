@@ -329,6 +329,7 @@ function parseAmount(raw, defaultWhenBlank = null) {
 export function validateInvoices(rows) {
   const errors = [];
   const validRows = [];
+  const seenInvoiceNos = new Map();
 
   for (const row of rows) {
     const rowNo = row.rowNumber;
@@ -346,7 +347,19 @@ export function validateInvoices(rows) {
       });
     };
 
-    if (!invoiceNo) addError('missing_required', 'Missing Invoice No.');
+    if (!invoiceNo) {
+      addError('missing_required', 'Missing Invoice No.');
+    } else {
+      const normalizedInv = invoiceNo.toLowerCase();
+      if (seenInvoiceNos.has(normalizedInv)) {
+        addError(
+          'duplicate_invoice_no',
+          `Duplicate Invoice No "${invoiceNo}" (already used on row ${seenInvoiceNos.get(normalizedInv)}).`
+        );
+      } else {
+        seenInvoiceNos.set(normalizedInv, rowNo);
+      }
+    }
     if (!partyName) addError('missing_required', 'Missing Party Name.');
 
     const parsedDate = parseInvoiceDate(row.date);
@@ -397,9 +410,21 @@ export function validateInvoices(rows) {
       }
 
       const hasIgst = Math.abs(igst.value) > 0.0001;
-      const hasCgstOrSgst = Math.abs(cgst.value) > 0.0001 || Math.abs(sgst.value) > 0.0001;
+      const hasCgst = Math.abs(cgst.value) > 0.0001;
+      const hasSgst = Math.abs(sgst.value) > 0.0001;
+      const hasCgstOrSgst = hasCgst || hasSgst;
       if (hasIgst && hasCgstOrSgst) {
         addError('mixed_gst', 'Row cannot have both IGST and CGST/SGST together.');
+      } else if ((hasCgst && !hasSgst) || (hasSgst && !hasCgst)) {
+        addError(
+          'incomplete_cgst_sgst',
+          'CGST and SGST must both be entered for intra-state GST invoices.'
+        );
+      } else if (hasCgst && hasSgst && Math.abs(cgst.value - sgst.value) > 0.01) {
+        addError(
+          'cgst_sgst_mismatch',
+          `CGST (${cgst.value.toFixed(2)}) and SGST (${sgst.value.toFixed(2)}) must match on intra-state invoices.`
+        );
       }
 
       const computedSum =
@@ -455,7 +480,7 @@ function centsToAmountStr(cents) {
 }
 
 function buildLedgerEntryXml(ledgerName, cents, isParty = false) {
-  const isDeemedPositive = isParty ? 'Yes' : 'No';
+  const isDeemedPositive = cents < 0 ? 'Yes' : 'No';
   const partyTag = isParty ? '\n            <ISPARTYLEDGER>Yes</ISPARTYLEDGER>' : '';
   return `          <ALLLEDGERENTRIES.LIST>
             <LEDGERNAME>${escapeXml(ledgerName)}</LEDGERNAME>
@@ -466,8 +491,8 @@ function buildLedgerEntryXml(ledgerName, cents, isParty = false) {
 
 /**
  * Generate TallyPrime / Tally.ERP 9 Sales Vouchers XML (Accounting Voucher View).
- * Party ledger entry carries ISDEEMEDPOSITIVE=Yes with negative AMOUNT (-Invoice Total);
- * credit entries (Sales, CGST, SGST, IGST, Round Off) carry ISDEEMEDPOSITIVE=No.
+ * Negative amounts (party debit and negative round-off reductions) carry
+ * ISDEEMEDPOSITIVE=Yes; positive credit entries carry ISDEEMEDPOSITIVE=No.
  * Every voucher is guaranteed to net to exactly 0.00.
  */
 export function generateVouchersXml(validRows, settingsInput = {}) {

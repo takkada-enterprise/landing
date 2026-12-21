@@ -39,6 +39,16 @@ export const WHATSAPP_MESSAGES = {
     'Hi, I used the Excel to Tally converter on takkada.com and want to see Takkada on mobile.',
   'excel-to-tally-error':
     'Hi, my Excel to Tally XML import failed and I need help with the error.',
+  'free-invoice-generator':
+    'Hi, I used the free invoice generator on takkada.com and want to see how billing works with Tally on mobile.',
+  'purchase-order-generator':
+    'Hi, I used the purchase order generator on takkada.com and want to see Takkada with Tally.',
+  'gst-calculator':
+    'Hi, I used the GST calculator on takkada.com and want to see Takkada on mobile.',
+  'gst-late-fee-calculator':
+    'Hi, I used the GST late fee calculator on takkada.com and want to see Takkada on mobile.',
+  'business-loan-emi-calculator':
+    'Hi, I used the business loan EMI calculator on takkada.com and want to see Takkada on mobile.',
   'final-cta':
     'Hi, I want to set up Takkada for my business. What is the next step?',
   'icp-mobile-tally':

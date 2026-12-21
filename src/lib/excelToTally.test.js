@@ -66,6 +66,21 @@ describe('validateInvoices', () => {
     expect(types).toContain('total_mismatch');
   });
 
+  it('flags mismatched CGST/SGST, incomplete CGST/SGST, and duplicate invoice numbers', () => {
+    const { rows } = extractRowsFromMatrix([
+      TEMPLATE_COLUMNS,
+      ['INV-1', '01-12-2026', 'Alpha Traders', '', 1000, 100, 80, 0, 0, 1180],
+      ['INV-2', '01-12-2026', 'Beta Traders', '', 1000, 90, 0, 0, 0, 1090],
+      ['INV-1', '02-12-2026', 'Gamma Traders', '', 1000, 90, 90, 0, 0, 1180],
+    ]);
+    const { validRows, errors } = validateInvoices(rows);
+    expect(validRows).toHaveLength(0);
+    const types = errors.map((e) => e.errorType);
+    expect(types).toContain('cgst_sgst_mismatch');
+    expect(types).toContain('incomplete_cgst_sgst');
+    expect(types).toContain('duplicate_invoice_no');
+  });
+
   it('permits 0.01 rounding tolerance and ensures integer-cent zero sum', () => {
     const { rows } = extractRowsFromMatrix([
       TEMPLATE_COLUMNS,
@@ -109,8 +124,14 @@ describe('XML generation and escaping', () => {
     expect(xml).toContain('<PERSISTEDVIEW>Accounting Voucher View</PERSISTEDVIEW>');
     expect(xml).toContain('<AMOUNT>-11800.00</AMOUNT>');
     expect(xml).toContain('<AMOUNT>10000.00</AMOUNT>');
-    // Reduction round-off is negative on credit side so voucher nets to zero
+    // Reduction round-off is negative on credit side and carries ISDEEMEDPOSITIVE=Yes
     expect(xml).toContain('<AMOUNT>-0.40</AMOUNT>');
+    expect(xml).toContain(
+      '<LEDGERNAME>Round Off</LEDGERNAME>\n            <ISDEEMEDPOSITIVE>Yes</ISDEEMEDPOSITIVE>\n            <AMOUNT>-0.40</AMOUNT>'
+    );
+    expect(xml).toContain(
+      '<LEDGERNAME>Round Off</LEDGERNAME>\n            <ISDEEMEDPOSITIVE>No</ISDEEMEDPOSITIVE>\n            <AMOUNT>0.35</AMOUNT>'
+    );
     expect(xml).toContain('<AMOUNT>-6195.00</AMOUNT>');
 
     // Assert every <VOUCHER> block sums to exactly zero cents

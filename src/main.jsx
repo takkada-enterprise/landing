@@ -12,6 +12,7 @@ import './guide.css';
 import './customised-erp.css';
 import './pune-landing.css';
 import './excel-to-tally.css';
+import './free-tools.css';
 import './features-catalog.css';
 
 export const createRoot = ViteReactSSG(

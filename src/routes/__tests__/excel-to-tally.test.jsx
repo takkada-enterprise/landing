@@ -181,4 +181,35 @@ describe('ExcelToTally route (/excel-to-tally)', () => {
     fireEvent.click(waBtn);
     expect(window.clarity).toHaveBeenCalledWith('event', 'cta_whatsapp');
   });
+
+  it('passes raw: true to XLSX.read when uploading CSV files to prevent US MM-DD date swaps', async () => {
+    const read = vi.fn(() => ({ SheetNames: ['Sheet1'], Sheets: { Sheet1: {} } }));
+    window.XLSX = {
+      read,
+      utils: {
+        sheet_to_json: vi.fn(() => [
+          TEMPLATE_COLUMNS,
+          ['INV-CSV-1', '01-12-2026', 'Alpha Traders', '', 1000, 90, 90, 0, 0, 1180],
+        ]),
+      },
+    };
+
+    renderExcelToTally();
+    const input = screen.getByLabelText(/Upload Excel or CSV file/i);
+    const csvFile = new File(['dummy'], 'sales.csv', { type: 'text/csv' });
+    Object.defineProperty(csvFile, 'arrayBuffer', {
+      value: async () => new ArrayBuffer(4),
+    });
+
+    fireEvent.change(input, { target: { files: [csvFile] } });
+
+    await waitFor(() =>
+      expect(screen.getByText(/1 voucher · Total value ₹1,180\.00/i)).toBeInTheDocument()
+    );
+    expect(read).toHaveBeenCalledWith(expect.any(ArrayBuffer), {
+      type: 'array',
+      cellDates: false,
+      raw: true,
+    });
+  });
 });

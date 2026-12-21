@@ -226,5 +226,65 @@ export const routeMetadata = [
     changefreq: 'monthly',
     priority: 0.9,
   },
+  {
+    path: '/free-invoice-generator',
+    llms: {
+      section: 'Key pages',
+      title: 'Free GST invoice generator',
+      summary:
+        'Free browser-only tool to make a GST invoice with CGST, SGST or IGST worked out from the two states, and download it as a PDF.',
+    },
+    sourceFile: 'src/routes/FreeInvoiceGenerator.jsx',
+    changefreq: 'monthly',
+    priority: 0.8,
+  },
+  {
+    path: '/purchase-order-generator',
+    llms: {
+      section: 'Key pages',
+      title: 'Free purchase order generator',
+      summary:
+        'Free browser-only tool to make a purchase order for a supplier with items, rates and GST, and download it as a PDF.',
+    },
+    sourceFile: 'src/routes/PurchaseOrderGenerator.jsx',
+    changefreq: 'monthly',
+    priority: 0.8,
+  },
+  {
+    path: '/gst-calculator',
+    llms: {
+      section: 'Key pages',
+      title: 'GST calculator',
+      summary:
+        'Free calculator to add GST to a price or remove it from an inclusive price, with the CGST, SGST and IGST split.',
+    },
+    sourceFile: 'src/routes/GstCalculator.jsx',
+    changefreq: 'monthly',
+    priority: 0.8,
+  },
+  {
+    path: '/gst-late-fee-calculator',
+    llms: {
+      section: 'Key pages',
+      title: 'GST late fee calculator',
+      summary:
+        'Free calculator for the late fee and 18% interest on a late GSTR-3B or GSTR-1, by turnover slab, with the CGST and SGST split.',
+    },
+    sourceFile: 'src/routes/GstLateFeeCalculator.jsx',
+    changefreq: 'monthly',
+    priority: 0.8,
+  },
+  {
+    path: '/business-loan-emi-calculator',
+    llms: {
+      section: 'Key pages',
+      title: 'Business loan EMI calculator',
+      summary:
+        'Free calculator for the monthly EMI, total interest and year-wise repayment of a business loan.',
+    },
+    sourceFile: 'src/routes/BusinessLoanEmiCalculator.jsx',
+    changefreq: 'monthly',
+    priority: 0.8,
+  },
   ...featureRouteMetadata,
 ];
