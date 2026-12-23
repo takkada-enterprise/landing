@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import Link from '../components/SiteLink.jsx';
 import Seo from '../components/Seo';
 import BlogCtaBand from '../components/BlogCtaBand';
+import { blogPostWhatsAppMessage } from '../lib/whatsapp';
 import { getAllPosts, getPostBySlug, getSlugs } from '../lib/blogPosts';
 import { articleSchema, breadcrumbSchema, faqPageSchema } from '../data/schema';
 import { getAuthor } from '../data/authors';
@@ -154,6 +155,7 @@ function BlogPost() {
                 {post.category}
               </span>
               <h1 className="blog-post-title">{post.title}</h1>
+              {post.subtitle && <p className="blog-post-subtitle">{post.subtitle}</p>}
               <div className="blog-post-byline">
                 <span className="blog-author">
                   {authorHref ? (
@@ -177,16 +179,6 @@ function BlogPost() {
             </div>
           </header>
 
-          <figure className="blog-post-hero-image">
-            <img
-              src={post.heroImage}
-              alt={post.heroAlt}
-              fetchPriority="high"
-              loading="eager"
-              decoding="async"
-            />
-          </figure>
-
           <div className="blog-prose">
             <div
               className="blog-post-body"
@@ -199,7 +191,7 @@ function BlogPost() {
           <RelatedPosts currentSlug={slug} />
         </div>
 
-        <BlogCtaBand />
+        <BlogCtaBand whatsappMessage={blogPostWhatsAppMessage(post.title)} />
       </main>
     </>
   );

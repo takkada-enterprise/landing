@@ -9,6 +9,7 @@ import DemoTryCTA from './components/DemoTryCTA';
 import PhoneModal from './components/PhoneModal';
 import { PhoneModalProvider, usePhoneModal } from './context/PhoneModalContext';
 import { navLinks, footerColumns, contactInfo, appLinks, demoEntryLive } from './data/siteContent';
+import { pageWhatsAppMessage } from './lib/whatsapp';
 import { FEATURE_CATEGORIES } from './components/FeaturesCatalog';
 import { organizationSchema, webSiteSchema } from './data/schema';
 
@@ -337,7 +338,7 @@ function SiteHeader({ menuOpen, setMenuOpen, scrolled, menuButtonRef, featuresOp
           ) : (
             <CTAButton variant="secondary" type="button" onClick={() => setOpen(true)}>Book a call</CTAButton>
           )}
-          <WhatsAppCTA context="header" />
+          <WhatsAppCTA context="header" message={pageWhatsAppMessage(location.pathname)} />
         </div>
         <button
           type="button"
@@ -364,6 +365,7 @@ function SiteHeader({ menuOpen, setMenuOpen, scrolled, menuButtonRef, featuresOp
 // returns to the toggle on close.
 function MobileMenu({ menuOpen, setMenuOpen, menuButtonRef }) {
   const { setOpen } = usePhoneModal();
+  const location = useLocation();
   const overlayRef = useRef(null);
   const wasOpen = useRef(false);
 
@@ -436,7 +438,12 @@ function MobileMenu({ menuOpen, setMenuOpen, menuButtonRef }) {
             <Smartphone size={18} aria-hidden="true" /> Try demo
           </DemoTryCTA>
         )}
-        <WhatsAppCTA context="header" fullWidth onClick={() => setMenuOpen(false)} />
+        <WhatsAppCTA
+          context="header"
+          message={pageWhatsAppMessage(location.pathname)}
+          fullWidth
+          onClick={() => setMenuOpen(false)}
+        />
         <CTAButton
           variant="outline"
           type="button"
@@ -654,6 +661,7 @@ function SiteFooter() {
 // hero so the one conversion action is always a thumb-reach away. Hidden on
 // desktop (CSS) and while the mobile menu is open.
 function StickyMobileCTA({ menuOpen }) {
+  const location = useLocation();
   const [show, setShow] = useState(false);
 
   useEffect(() => {
@@ -677,7 +685,7 @@ function StickyMobileCTA({ menuOpen }) {
 
   return (
     <div className={`mobile-cta-bar${show && !menuOpen ? ' visible' : ''}`} aria-hidden={!show}>
-      <WhatsAppCTA context="sticky-bar" fullWidth />
+      <WhatsAppCTA context="sticky-bar" message={pageWhatsAppMessage(location.pathname)} fullWidth />
     </div>
   );
 }
