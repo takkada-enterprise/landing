@@ -100,3 +100,47 @@ export function whatsappHref(context = 'default', messageOverride) {
     messageOverride || WHATSAPP_MESSAGES[context] || WHATSAPP_MESSAGES.default;
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
+
+// The page a site-wide button (header, mobile menu, mobile sticky bar) sits
+// on decides its message. Those buttons keep their own analytics context
+// ('header', 'sticky-bar') so the funnel still shows which button was tapped,
+// but the text the founder receives names the page the visitor was reading:
+// a visitor on the e-way bill page asks about e-way bills, not about
+// "Takkada for my business". Pages with no entry here keep the button's own
+// generic message.
+const CONTEXT_FOR_PATH = {
+  ...Object.fromEntries(FEATURE_PAGES.map((page) => [`/${page.slug}`, page.waContext])),
+  '/features': 'features-hub',
+  '/tally-mobile-app-comparison': 'comparison',
+  '/partners': 'partners',
+  '/become-a-partner': 'partners',
+  '/customised-erp': 'customised-erp',
+  '/pune': 'pune',
+  '/mobile-tally': 'icp-mobile-tally',
+  '/for-distributors': 'icp-for-distributors',
+  '/whatsapp-invoice-tally': 'icp-whatsapp-invoice',
+  '/auto-reconciliation-tally': 'icp-auto-reconciliation',
+  '/reconciliation': 'icp-auto-reconciliation',
+  '/demo': 'demo',
+  '/excel-to-tally': 'excel-to-tally',
+  '/free-invoice-generator': 'free-invoice-generator',
+  '/purchase-order-generator': 'purchase-order-generator',
+  '/gst-calculator': 'gst-calculator',
+  '/gst-late-fee-calculator': 'gst-late-fee-calculator',
+  '/business-loan-emi-calculator': 'business-loan-emi-calculator',
+};
+
+export function pageWhatsAppMessage(pathname = '/') {
+  const path = String(pathname).replace(/\/+$/, '') || '/';
+  if (path === '/blog' || path.startsWith('/blog/')) return WHATSAPP_MESSAGES.blog;
+  const context = CONTEXT_FOR_PATH[path];
+  return context ? WHATSAPP_MESSAGES[context] : undefined;
+}
+
+// A blog post's button names the post, so 118 articles do not all arrive as
+// the same "I was reading an article" line.
+export function blogPostWhatsAppMessage(title) {
+  return title
+    ? `Hi, I read "${title}" on takkada.com and want to know how Takkada handles this with my Tally.`
+    : WHATSAPP_MESSAGES.blog;
+}

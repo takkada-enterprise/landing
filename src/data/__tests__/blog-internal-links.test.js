@@ -120,6 +120,7 @@ const LINK_FLOORS = {
   'sales-comparison-report-tally': 5,
   'invoice-wise-profit-tally': 7,
   'sales-insights-tally': 8,
+  'proof-of-delivery-app-tally': 2,
 };
 
 const floorFor = (slug) => LINK_FLOORS[slug] ?? DEFAULT_FLOOR;

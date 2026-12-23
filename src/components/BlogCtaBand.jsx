@@ -16,6 +16,8 @@ function BlogCtaBand({
       phone, live.
     </>
   ),
+  // A post passes its own title in, so the message names the article.
+  whatsappMessage,
 }) {
   return (
     <section className="blog-cta-band">
@@ -24,7 +26,7 @@ function BlogCtaBand({
           <h2 className="blog-cta-heading">{heading}</h2>
           <p className="blog-cta-body">{body}</p>
           <div className="blog-cta-actions">
-            <WhatsAppCTA context="blog" />
+            <WhatsAppCTA context="blog" message={whatsappMessage} />
             {demoEntryLive ? (
               <Link to="/demo" className="cta-btn cta-btn--secondary">
                 Try demo
